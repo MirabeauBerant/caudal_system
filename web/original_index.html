@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard IoT en tiempo real para caudalímetro inteligente con autocalibración difusa embebida en FPGA. Monitoreo de caudal, temperatura, viscosidad y Reynolds.">
+    <meta name="theme-color" content="#070913">
+    <title>Caudalímetro Inteligente IoT — Dashboard Firebase</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+</head>
+<body>
+    <div class="background-glow"></div>
+    <noscript>
+        <div style="background:#ef4444;color:#fff;padding:1rem;text-align:center;font-family:sans-serif;">
+            Este dashboard requiere JavaScript habilitado para funcionar.
+        </div>
+    </noscript>
+
+    <div class="dashboard-container">
+        <!-- ═══ Encabezado ═══ -->
+        <header class="main-header">
+            <div class="logo-area">
+                <span class="logo-icon">💧</span>
+                <div>
+                    <h1>Caudalímetro Inteligente</h1>
+                    <p class="subtitle">Edge-AI · Lógica Difusa · Firebase Real-Time</p>
+                </div>
+            </div>
+            <div class="status-badge" id="system-status">
+                <span class="pulse-dot"></span>
+                <span id="status-text">Conectando a Firebase...</span>
+            </div>
+        </header>
+
+        <!-- ═══ Dashboard Grid ═══ -->
+        <main class="dashboard-grid">
+
+            <!-- ── Columna Izquierda: KPIs Primarios ── -->
+            <section class="kpi-section">
+
+                <!-- Card: Caudal Calibrado -->
+                <div class="card glass flow-card" id="card-flow">
+                    <div class="card-header">
+                        <h3>Caudal Calibrado</h3>
+                        <span class="card-unit">L/min</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="radial-gauge">
+                            <span class="gauge-value" id="val-flow">—</span>
+                        </div>
+                        <div class="flow-pipe-animation">
+                            <div class="water-flow" id="water-flow-animation"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Temperatura -->
+                <div class="card glass temp-card" id="card-temp">
+                    <div class="card-header">
+                        <h3>Temperatura del Agua</h3>
+                        <span class="card-unit">°C</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="kpi-large">
+                            <span class="value" id="val-temp">—</span>
+                        </div>
+                        <div class="thermometer-bar">
+                            <div class="thermometer-fill" id="temp-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Volumen Acumulado -->
+                <div class="card glass vol-card" id="card-vol">
+                    <div class="card-header">
+                        <h3>Volumen Consumido</h3>
+                        <span class="card-unit">Litros</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="kpi-large">
+                            <span class="value odometer" id="val-vol">—</span>
+                        </div>
+                        <p class="vol-m3" id="val-vol-m3">— m³</p>
+                    </div>
+                </div>
+
+                <!-- Card: Electroválvula -->
+                <div class="card glass valve-card" id="card-valve">
+                    <div class="card-header">
+                        <h3>Electroválvula de Bola</h3>
+                    </div>
+                    <div class="card-body valve-body">
+                        <div class="valve-status-indicator" id="valve-indicator">
+                            <span class="valve-icon" id="valve-icon">⏳</span>
+                            <span id="valve-status-text">Conectando...</span>
+                        </div>
+                        <button class="btn-toggle" id="btn-valve-toggle">Alternar Válvula</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Columna Derecha: Gráfico & Derivados ── -->
+            <section class="analysis-section">
+
+                <!-- Gráfico Real-Time -->
+                <div class="card glass chart-card">
+                    <div class="card-header">
+                        <h3>Historial en Tiempo Real (60s)</h3>
+                    </div>
+                    <div class="card-body chart-body">
+                        <canvas id="realtimeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tabla de Derivados Fluidodinámicos -->
+                <div class="card glass derivatives-card">
+                    <div class="card-header">
+                        <h3>Parámetros Fluidodinámicos Derivados</h3>
+                    </div>
+                    <div class="card-body table-body">
+                        <div class="derivatives-grid">
+                            <div class="deriv-item">
+                                <span class="deriv-label">Régimen de Flujo</span>
+                                <span class="deriv-value badge" id="val-regime">—</span>
+                            </div>
+                            <div class="deriv-item">
+                                <span class="deriv-label">Número de Reynolds (Re)</span>
+                                <span class="deriv-value" id="val-reynolds">—</span>
+                            </div>
+                            <div class="deriv-item">
+                                <span class="deriv-label">Velocidad del Fluido (V)</span>
+                                <span class="deriv-value" id="val-velocity">— m/s</span>
+                            </div>
+                            <div class="deriv-item">
+                                <span class="deriv-label">Factor de Fricción (f)</span>
+                                <span class="deriv-value" id="val-friction">—</span>
+                            </div>
+                            <div class="deriv-item">
+                                <span class="deriv-label">Caída de Presión (ΔP/L)</span>
+                                <span class="deriv-value" id="val-pressdrop">— Pa/m</span>
+                            </div>
+                            <div class="deriv-item">
+                                <span class="deriv-label">Densidad del Agua (ρ)</span>
+                                <span class="deriv-value" id="val-density">— kg/m³</span>
+                            </div>
+                            <div class="deriv-item">
+                                <span class="deriv-label">Viscosidad Cinemática (ν)</span>
+                                <span class="deriv-value" id="val-kinvisc">— m²/s</span>
+                            </div>
+                            <div class="deriv-item">
+                                <span class="deriv-label">Viscosidad Dinámica (μ)</span>
+                                <span class="deriv-value" id="val-dynvisc">— Pa·s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+
+    <!-- Firebase + App -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -153,7 +153,11 @@ module auto_calibrator #(
 
   always_comb begin
     // ── Saturación y Topes del caudal calibrado (Deadband y Clamping) ──
-    if (w_cal_ext < 17'sd256) begin
+    if (r_flow_raw < 16'd256) begin
+      // Si el caudal bruto está por debajo de la zona muerta (< 1.00 L/min), forzar cero absoluto
+      w_flow_cal = 16'd0;
+    end
+    else if (w_cal_ext < 17'sd256) begin
       // DEADBAND: Si el caudal calculado es menor a 1.00 L/min (256 en Q8.8),
       // forzar a 0 para eliminar ruido, goteos o vibraciones.
       w_flow_cal = 16'd0;

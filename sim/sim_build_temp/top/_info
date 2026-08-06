@@ -1,0 +1,903 @@
+m255
+K4
+z2
+!s11f vlog 2024.3 2024.09, Sep 10 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/MirabeauProBook/Documents/Quartus/SystemVerilog/caudal_system_mirabeau/sim/sim_build_temp
+vads1115_ctrl
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\ads1115_ctrl.sv
+Z1 !s10a 1784256037
+Z2 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+Z3 !s110 1785039919
+!i10b 1
+!s100 >MO2Alj2LD6aLnCf<U<L70
+In_RJQ=Um6LoA?<ifYY@>R2
+S1
+R0
+Z4 w1784256037
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\ads1115_ctrl.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\ads1115_ctrl.sv
+!i122 20
+L0 43 270
+Z5 VDg1SIo80bB@j0V0VzS_@n1
+Z6 OL;L;2024.3;79
+r1
+!s85 0
+31
+Z7 !s108 1785039919.000000
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\ads1115_ctrl.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\ads1115_ctrl.sv|
+!i113 0
+Z8 o-work top -sv -timescale 1ns/1ps -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z9 tCvgOpt 0
+vauto_calibrator
+Z10 2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\auto_calibrator.sv
+r1
+Z11 !s110 1785039916
+Z12 !s10a 1780016397
+R2
+Z13 DXx4 work 9 fuzzy_pkg 0 22 Xa=TGl;CzlD]UWiK4ZL_M0
+DXx4 work 23 auto_calibrator_sv_unit 0 22 Hel_M_L:IOPlePbcTK[Z12
+R5
+!i10b 1
+!s100 LTcng>MHZ61AYmH_GzC7S2
+IczOlkJ8=LaIfInIg1QIED3
+!s105 auto_calibrator_sv_unit
+S1
+R0
+Z14 w1780016397
+Z15 8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\auto_calibrator.sv
+Z16 FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\auto_calibrator.sv
+!i122 14
+L0 40 204
+R6
+31
+Z17 !s108 1785039916.000000
+Z18 !s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\auto_calibrator.sv|
+Z19 !s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\auto_calibrator.sv|
+!i113 0
+R8
+R9
+Xauto_calibrator_sv_unit
+R10
+R12
+R2
+R13
+R11
+VHel_M_L:IOPlePbcTK[Z12
+r1
+!s85 0
+!i10b 1
+!s100 >KfXaab<Z@TlY=b;W6JLj0
+IHel_M_L:IOPlePbcTK[Z12
+!i103 1
+S1
+R0
+R14
+R15
+R16
+!i122 14
+L0 38 0
+R6
+31
+R17
+R18
+R19
+!i113 0
+R8
+R9
+vbiquad_cascade
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\biquad_cascade.sv
+!s10a 1784259885
+R2
+Z20 !s110 1785039911
+!i10b 1
+!s100 n3c_jEKM`;UaTm=9^[TQ_3
+I[`ohJ_GCYM3<?_M4J5lLK3
+S1
+R0
+w1784259885
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\biquad_cascade.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\biquad_cascade.sv
+!i122 3
+L0 5 170
+R5
+R6
+r1
+!s85 0
+31
+Z21 !s108 1785039911.000000
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\biquad_cascade.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\biquad_cascade.sv|
+!i113 0
+R8
+R9
+vcaudal_system_top
+Z22 2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\caudal_system_top.sv
+R2
+R13
+Z23 DXx4 work 9 fopid_pkg 0 22 :WTE^Ok5kH5mi@C_4mAb]0
+DXx4 work 25 caudal_system_top_sv_unit 0 22 OLLhbLUfTk^WEQnTAQ7i70
+Z24 !s110 1785039993
+R5
+r1
+!s85 0
+!i10b 1
+!s100 8zn4jMB@DPk]ZNc3_R]?c2
+I7B;lXa[h<9cJ8i1KlJD0i0
+!s105 caudal_system_top_sv_unit
+S1
+R0
+Z25 w1785039972
+Z26 8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\caudal_system_top.sv
+Z27 FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\caudal_system_top.sv
+!i122 23
+L0 54 545
+R6
+31
+Z28 !s108 1785039993.000000
+Z29 !s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\caudal_system_top.sv|
+Z30 !s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\caudal_system_top.sv|
+!i113 0
+R8
+R9
+Xcaudal_system_top_sv_unit
+R22
+R2
+R13
+R23
+R24
+VOLLhbLUfTk^WEQnTAQ7i70
+r1
+!s85 0
+!i10b 1
+!s100 ?GYeKj]igHn]T_cFW2IdA1
+IOLLhbLUfTk^WEQnTAQ7i70
+!i103 1
+S1
+R0
+R25
+R26
+R27
+!i122 23
+L0 51 0
+R6
+31
+R28
+R29
+R30
+!i113 0
+R8
+R9
+vclk_divider
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\clk_divider.sv
+!s10a 1778516010
+R2
+Z31 !s110 1785039914
+!i10b 1
+!s100 fQIa77K;<Kkf8:mgfF`B=3
+ICj7EYMTT?=>lECR]Y0ZWT0
+S1
+R0
+w1778516010
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\clk_divider.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\clk_divider.sv
+!i122 10
+L0 25 41
+R5
+R6
+r1
+!s85 0
+31
+Z32 !s108 1785039914.000000
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\clk_divider.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\clk_divider.sv|
+!i113 0
+R8
+R9
+vdefuzzifier
+Z33 2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\defuzzifier.sv
+r1
+Z34 !s110 1785039913
+Z35 !s10a 1784480876
+R2
+R13
+DXx4 work 19 defuzzifier_sv_unit 0 22 <ETkT^fMUaS]GEf<WP^2[2
+R5
+!i10b 1
+!s100 dgnaaNk>jmP`5YgYfXhM81
+I_3MnZF5_Ol@fG[O;_Z4eD1
+!s105 defuzzifier_sv_unit
+S1
+R0
+Z36 w1784480876
+Z37 8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\defuzzifier.sv
+Z38 FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\defuzzifier.sv
+!i122 7
+L0 25 155
+R6
+31
+Z39 !s108 1785039913.000000
+Z40 !s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\defuzzifier.sv|
+Z41 !s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\defuzzifier.sv|
+!i113 0
+R8
+R9
+Xdefuzzifier_sv_unit
+R33
+R35
+R2
+R13
+R34
+V<ETkT^fMUaS]GEf<WP^2[2
+r1
+!s85 0
+!i10b 1
+!s100 eN3mgLgD_0^DPf3]F21hA2
+I<ETkT^fMUaS]GEf<WP^2[2
+!i103 1
+S1
+R0
+R36
+R37
+R38
+!i122 7
+Z42 L0 23 0
+R6
+31
+R39
+R40
+R41
+!i113 0
+R8
+R9
+vema_filter
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\ema_filter.sv
+!s10a 1778516355
+R2
+R11
+!i10b 1
+!s100 EhIOgP3VdIAFfnF84@@j20
+I7aXYQDK7AKMDBXGkB5Bj43
+S1
+R0
+w1778516355
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\ema_filter.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\ema_filter.sv
+!i122 13
+L0 32 80
+R5
+R6
+r1
+!s85 0
+31
+Z43 !s108 1785039915.000000
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\ema_filter.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\ema_filter.sv|
+!i113 0
+R8
+R9
+Xfopid_coeffs_pkg
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_coeffs_pkg.sv
+!s10a 1784484453
+R2
+Z44 !s110 1785039910
+!i10b 1
+!s100 OK7PhVNGiMhif[0VbmP]F3
+Il88ee6OD9X_TjlKN;c:R]2
+S1
+R0
+w1784484453
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_coeffs_pkg.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_coeffs_pkg.sv
+!i122 1
+L0 5 0
+Vl88ee6OD9X_TjlKN;c:R]2
+R6
+r1
+!s85 0
+31
+Z45 !s108 1785039910.000000
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\fopid_coeffs_pkg.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_coeffs_pkg.sv|
+!i113 0
+R8
+R9
+vfopid_core
+Z46 2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_core.sv
+r1
+Z47 !s110 1785039912
+Z48 !s10a 1784485275
+R2
+R23
+Z49 DXx4 work 16 fopid_coeffs_pkg 0 22 l88ee6OD9X_TjlKN;c:R]2
+DXx4 work 18 fopid_core_sv_unit 0 22 NP=`CH720YH1=66gEDMQa3
+R5
+!i10b 1
+!s100 Qi0dF`9d4@h=ZZNj[Efge2
+ISjoDX6T?Mj7HM7>BbjBBD0
+!s105 fopid_core_sv_unit
+S1
+R0
+Z50 w1784485275
+Z51 8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_core.sv
+Z52 FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_core.sv
+!i122 4
+L0 7 201
+R6
+31
+R21
+Z53 !s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\fopid_core.sv|
+Z54 !s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_core.sv|
+!i113 0
+R8
+R9
+Xfopid_core_sv_unit
+R46
+R48
+R2
+R23
+R49
+R47
+VNP=`CH720YH1=66gEDMQa3
+r1
+!s85 0
+!i10b 1
+!s100 ^C6?oS2ljK_g9GOn?`bY20
+INP=`CH720YH1=66gEDMQa3
+!i103 1
+S1
+R0
+R50
+R51
+R52
+!i122 4
+L0 4 0
+R6
+31
+R21
+R53
+R54
+!i113 0
+R8
+R9
+Xfopid_pkg
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_pkg.sv
+!s10a 1782455642
+R2
+R44
+!i10b 1
+!s100 `]TJDaj3UXcQ4`aUiUVZ:3
+I:WTE^Ok5kH5mi@C_4mAb]0
+S1
+R0
+w1782455642
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_pkg.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_pkg.sv
+!i122 0
+Z55 L0 12 0
+V:WTE^Ok5kH5mi@C_4mAb]0
+R6
+r1
+!s85 0
+31
+!s108 1785039909.000000
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\fopid_pkg.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fopid_pkg.sv|
+!i113 0
+R8
+R9
+vfreq_counter
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\freq_counter.sv
+!s10a 1778516353
+R2
+Z56 !s110 1785039915
+!i10b 1
+!s100 i1dU?e3Gh=]iQFLWf]MiO2
+Il7z5No9]S`HP[Y;RJI_EM2
+S1
+R0
+w1778516353
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\freq_counter.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\freq_counter.sv
+!i122 12
+L0 31 57
+R5
+R6
+r1
+!s85 0
+31
+R43
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\freq_counter.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\freq_counter.sv|
+!i113 0
+R8
+R9
+vfuzzifier
+Z57 2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzifier.sv
+r1
+R47
+Z58 !s10a 1784259916
+R2
+R13
+DXx4 work 17 fuzzifier_sv_unit 0 22 CegnN_25?[gE^czIJh6P02
+R5
+!i10b 1
+!s100 G`QBk4QLY>01GL=NngX4O1
+II1LQ<Z1QOJ:>NAU3HEgCQ1
+!s105 fuzzifier_sv_unit
+S1
+R0
+Z59 w1784259916
+Z60 8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzifier.sv
+Z61 FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzifier.sv
+!i122 5
+L0 23 191
+R6
+31
+Z62 !s108 1785039912.000000
+Z63 !s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\fuzzifier.sv|
+Z64 !s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzifier.sv|
+!i113 0
+R8
+R9
+Xfuzzifier_sv_unit
+R57
+R58
+R2
+R13
+R47
+VCegnN_25?[gE^czIJh6P02
+r1
+!s85 0
+!i10b 1
+!s100 dc9l1V<9>aIEaY0lDdbOG3
+ICegnN_25?[gE^czIJh6P02
+!i103 1
+S1
+R0
+R59
+R60
+R61
+!i122 5
+L0 21 0
+R6
+31
+R62
+R63
+R64
+!i113 0
+R8
+R9
+vfuzzy_controller
+Z65 2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_controller.sv
+r1
+R31
+Z66 !s10a 1778516494
+R2
+R13
+DXx4 work 24 fuzzy_controller_sv_unit 0 22 ZASlOg@nzSoQ@QL_B@kA:3
+R5
+!i10b 1
+!s100 RW8ZEO5M_IPzZARG[`8Sk1
+I5geQD4dg3M7ca?3>aH^Q60
+!s105 fuzzy_controller_sv_unit
+S1
+R0
+Z67 w1778516494
+Z68 8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_controller.sv
+Z69 FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_controller.sv
+!i122 9
+L0 14 56
+R6
+31
+R32
+Z70 !s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\fuzzy_controller.sv|
+Z71 !s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_controller.sv|
+!i113 0
+R8
+R9
+Xfuzzy_controller_sv_unit
+R65
+R66
+R2
+R13
+R31
+VZASlOg@nzSoQ@QL_B@kA:3
+r1
+!s85 0
+!i10b 1
+!s100 mC4ZOi2<255@JndfQ3W9L0
+IZASlOg@nzSoQ@QL_B@kA:3
+!i103 1
+S1
+R0
+R67
+R68
+R69
+!i122 9
+R55
+R6
+31
+R32
+R70
+R71
+!i113 0
+R8
+R9
+Xfuzzy_pkg
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_pkg.sv
+!s10a 1784481598
+R2
+R20
+!i10b 1
+!s100 7hn=1D^]hMXm_BUoDkJ;00
+IXa=TGl;CzlD]UWiK4ZL_M0
+S1
+R0
+w1784481598
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_pkg.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_pkg.sv
+!i122 2
+L0 25 0
+VXa=TGl;CzlD]UWiK4ZL_M0
+R6
+r1
+!s85 0
+31
+R45
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\fuzzy_pkg.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_pkg.sv|
+!i113 0
+R8
+R9
+vfuzzy_supervisor
+Z72 2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_supervisor.sv
+r1
+R34
+Z73 !s10a 1782453451
+R2
+R13
+DXx4 work 24 fuzzy_supervisor_sv_unit 0 22 @Jo4B>z4lYEHKJ:NX>glW2
+R5
+!i10b 1
+!s100 JJdkV?3U?e]^nRhecj;En0
+I2P2[XjlBXm06h;Lk]5m@E0
+!s105 fuzzy_supervisor_sv_unit
+S1
+R0
+Z74 w1782453451
+Z75 8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_supervisor.sv
+Z76 FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_supervisor.sv
+!i122 8
+L0 15 104
+R6
+31
+R39
+Z77 !s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\fuzzy_supervisor.sv|
+Z78 !s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\fuzzy_supervisor.sv|
+!i113 0
+R8
+R9
+Xfuzzy_supervisor_sv_unit
+R72
+R73
+R2
+R13
+R34
+V@Jo4B>z4lYEHKJ:NX>glW2
+r1
+!s85 0
+!i10b 1
+!s100 kfHcJ4_0R=i@nGT5SD1IW1
+I@Jo4B>z4lYEHKJ:NX>glW2
+!i103 1
+S1
+R0
+R74
+R75
+R76
+!i122 8
+L0 13 0
+R6
+31
+R39
+R77
+R78
+!i113 0
+R8
+R9
+vi2c_master
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\i2c_master.sv
+R1
+R2
+R3
+!i10b 1
+!s100 Y]aJIIJHe9]_VW9?KANcj0
+IjQ6Jg5N3Y<8lD_=iaRbW`1
+S1
+R0
+R4
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\i2c_master.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\i2c_master.sv
+!i122 19
+L0 34 304
+R5
+R6
+r1
+!s85 0
+31
+Z79 !s108 1785039918.000000
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\i2c_master.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\i2c_master.sv|
+!i113 0
+R8
+R9
+vkalman_temp
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\kalman_temp.sv
+!s10a 1784480410
+R2
+Z80 !s110 1785039920
+!i10b 1
+!s100 0`@59f23D@50;jeH=R_[C3
+IkUnClZ1WbXDG8OS_;b59W1
+S1
+R0
+w1784480410
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\kalman_temp.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\kalman_temp.sv
+!i122 22
+L0 41 88
+R5
+R6
+r1
+!s85 0
+31
+!s108 1785039920.000000
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\kalman_temp.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\kalman_temp.sv|
+!i113 0
+R8
+R9
+vled_status
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\led_status.sv
+!s10a 1778516577
+R2
+Z81 !s110 1785039917
+!i10b 1
+!s100 >24`iboAm_izHZR[]jdFe0
+Im`h62PUHAL69DieS:na<D0
+S1
+R0
+w1778516577
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\led_status.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\led_status.sv
+!i122 16
+L0 18 79
+R5
+R6
+r1
+!s85 0
+31
+Z82 !s108 1785039917.000000
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\led_status.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\led_status.sv|
+!i113 0
+R8
+R9
+vpt100_linearizer
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pt100_linearizer.sv
+R1
+R2
+R80
+!i10b 1
+!s100 0;fOQ2NYU5H>b:=B?W[Go0
+I@ioL1:5MEEFen2<K:[WXM2
+S1
+R0
+R4
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pt100_linearizer.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pt100_linearizer.sv
+!i122 21
+L0 33 72
+R5
+R6
+r1
+!s85 0
+31
+R7
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\pt100_linearizer.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pt100_linearizer.sv|
+!i113 0
+R8
+R9
+vpulse_detector
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pulse_detector.sv
+!s10a 1778527494
+R2
+R56
+!i10b 1
+!s100 ;Y5nbl:lnhgdaoPW5K[E:0
+Ic4Q_94K`zVNPED6W3OMoL1
+S1
+R0
+w1778527494
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pulse_detector.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pulse_detector.sv
+!i122 11
+L0 26 84
+R5
+R6
+r1
+!s85 0
+31
+R43
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\pulse_detector.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pulse_detector.sv|
+!i113 0
+R8
+R9
+vpwm_generator
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pwm_generator.sv
+!s10a 1782453473
+R2
+Z83 !s110 1785039918
+!i10b 1
+!s100 07`0aRLWGzQ]2C3b:RMc_1
+IkMX;lE>?`nLTh4KZPYFz81
+S1
+R0
+w1782453473
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pwm_generator.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pwm_generator.sv
+!i122 18
+L0 20 49
+R5
+R6
+r1
+!s85 0
+31
+R79
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\pwm_generator.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\pwm_generator.sv|
+!i113 0
+R8
+R9
+vrule_base
+Z84 2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\rule_base.sv
+r1
+R34
+Z85 !s10a 1778767911
+R2
+R13
+DXx4 work 17 rule_base_sv_unit 0 22 :4W`aETE[2Be;EY1c5C^Q1
+R5
+!i10b 1
+!s100 M:?IUK6SY1zlGZl^K9@k^2
+IlHJ7:@IkCOLFn24?9ljL51
+!s105 rule_base_sv_unit
+S1
+R0
+Z86 w1778767911
+Z87 8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\rule_base.sv
+Z88 FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\rule_base.sv
+!i122 6
+L0 25 68
+R6
+31
+R62
+Z89 !s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\rule_base.sv|
+Z90 !s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\rule_base.sv|
+!i113 0
+R8
+R9
+Xrule_base_sv_unit
+R84
+R85
+R2
+R13
+R34
+V:4W`aETE[2Be;EY1c5C^Q1
+r1
+!s85 0
+!i10b 1
+!s100 `NB:]R]YHQLbg4NQzhZUn2
+I:4W`aETE[2Be;EY1c5C^Q1
+!i103 1
+S1
+R0
+R86
+R87
+R88
+!i122 6
+R42
+R6
+31
+R62
+R89
+R90
+!i113 0
+R8
+R9
+vseven_seg_driver
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\seven_seg_driver.sv
+!s10a 1779239719
+R2
+R81
+!i10b 1
+!s100 `oldW>be<K2eAXnI<mI==3
+IU`a>A[1G5Z:DMR?n19MKM0
+S1
+R0
+w1779239719
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\seven_seg_driver.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\seven_seg_driver.sv
+!i122 15
+L0 26 110
+R5
+R6
+r1
+!s85 0
+31
+R17
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\seven_seg_driver.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\seven_seg_driver.sv|
+!i113 0
+R8
+R9
+vtb_temp_display_cocotb
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\sim\\tb_temp_display_cocotb.sv
+R2
+R24
+!i10b 1
+!s100 `C7?91AVW^ROBlC;l=f;^2
+IXaGEC4[`zG;Ui]SRhDQz[0
+S1
+R0
+w1785039609
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\sim\\tb_temp_display_cocotb.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\sim\\tb_temp_display_cocotb.sv
+!i122 24
+L0 22 73
+R5
+R6
+r1
+!s85 0
+31
+R28
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\sim\\\\tb_temp_display_cocotb.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\sim\\tb_temp_display_cocotb.sv|
+!i113 0
+R8
+R9
+vuart_tx
+2C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\uart_tx.sv
+!s10a 1778516058
+R2
+R83
+!i10b 1
+!s100 I[UkLFF_gFF0G]Z1J:chC3
+IZZVOkiZi17:V1]i0ozdGz3
+S1
+R0
+w1778516058
+8C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\uart_tx.sv
+FC:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\uart_tx.sv
+!i122 17
+L0 33 118
+R5
+R6
+r1
+!s85 0
+31
+R82
+!s107 C:\\\\Users\\\\MirabeauProBook\\\\Documents\\\\Quartus\\\\SystemVerilog\\\\caudal_system_mirabeau\\\\rtl\\\\uart_tx.sv|
+!s90 -incr|-work|top|-sv|-timescale|1ns/1ps|C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\uart_tx.sv|
+!i113 0
+R8
+R9

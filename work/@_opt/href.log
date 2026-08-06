@@ -1,0 +1,22 @@
+BEGIN 1:caudal_system_top:fast:work
+    w_flow_cal :  1:tb_caudal_system:fast:work
+    w_fopid_control :  1:tb_caudal_system:fast:work
+    w_freq_valid :  1:tb_caudal_system:fast:work
+    w_fopid_done :  1:tb_caudal_system:fast:work
+    w_status_alert :  1:tb_caudal_system:fast:work
+    w_fuzzy_valid :  1:tb_caudal_system:fast:work
+    w_kd_eff :  1:tb_caudal_system:fast:work
+    w_error :  1:tb_caudal_system:fast:work
+    w_delta_kd :  1:tb_caudal_system:fast:work
+    w_status_warn :  1:tb_caudal_system:fast:work
+    w_cal_valid :  1:tb_caudal_system:fast:work
+    w_ki_eff :  1:tb_caudal_system:fast:work
+    w_flow_raw :  1:tb_caudal_system:fast:work
+    w_delta_ki :  1:tb_caudal_system:fast:work
+    w_status_ok :  1:tb_caudal_system:fast:work
+    w_pwm_input :  1:tb_caudal_system:fast:work
+    w_deriv_raw :  1:tb_caudal_system:fast:work
+    w_kp_eff :  1:tb_caudal_system:fast:work
+    w_freq :  1:tb_caudal_system:fast:work
+    w_delta_kp :  1:tb_caudal_system:fast:work
+END 

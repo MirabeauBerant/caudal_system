@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1784496616" />
+    <testcase name="test_general_integration" classname="test_system_integration" file="C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_system_integration.py" lineno="107" time="575.795524597168" sim_time_ns="15003000.0" ratio_time="26056.124716315295" />
+  </testsuite>
+</testsuites>

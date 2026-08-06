@@ -1,0 +1,73 @@
+$date
+	Sat Jun 27 22:13:41 2026
+$end
+$version
+	Questa Intel Starter FPGA Edition Version 2024.3
+$end
+$timescale
+	1ps
+$end
+
+$scope module tb_caudal_system $end
+
+$scope function get_jitter $end
+$upscope $end
+
+$scope function calc_half_period $end
+$upscope $end
+
+$scope task generate_bouncy_pulses $end
+$upscope $end
+
+$scope task continuous_noisy_pulses $end
+$upscope $end
+
+$scope task continuous_clean_pulses $end
+$upscope $end
+
+$scope task wait_measurement_window $end
+$upscope $end
+
+$scope task wait_n_windows $end
+$upscope $end
+
+$scope function expected_flow_q88 $end
+$upscope $end
+
+$scope task check_flow $end
+$upscope $end
+
+$scope task check_status $end
+$upscope $end
+
+$scope module dut $end
+
+$scope module u_fuzzy_sup $end
+
+$scope module u_defuz_kp $end
+$upscope $end
+
+$scope module u_defuz_ki $end
+$upscope $end
+
+$scope module u_defuz_kd $end
+$upscope $end
+$upscope $end
+
+$scope module u_fopid_core $end
+
+$scope module u_int_cascade $end
+$upscope $end
+
+$scope module u_dif_cascade $end
+$upscope $end
+$upscope $end
+
+$scope module u_uart $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+$end

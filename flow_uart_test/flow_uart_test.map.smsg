@@ -1,0 +1,1 @@
+Warning (10268): Verilog HDL information at flow_uart_test.sv(102): always construct contains both blocking and non-blocking assignments File: C:/Users/MirabeauProBook/Documents/Quartus/SystemVerilog/caudal_system_mirabeau/flow_uart_test/flow_uart_test.sv Line: 102

@@ -7,6 +7,7 @@
 
 #pragma once
 #include <Arduino.h>
+#include "logger.h"
 #include "pulse_gen.h"
 #include "fpga_comm.h"
 

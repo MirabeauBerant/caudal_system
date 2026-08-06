@@ -1,0 +1,13 @@
+(kicad_sch
+	(version 20240108)
+	(generator "kicad_sch_generator")
+	(generator_version "10.0")
+	(uuid "5c68b8e6-37c2-4ce2-a0d6-3dc9d23df4cd")
+	(paper "A4")
+	(title_block
+		(title "Transmisor Industrial PT100 RS485")
+		(date "2026-06-11")
+		(rev "V0.1")
+		(comment 1 "Ing Carlos Fuentes")
+	)
+)

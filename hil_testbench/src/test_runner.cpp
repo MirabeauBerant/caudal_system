@@ -108,8 +108,9 @@ void hilSettle(PulseGenerator& gen, FpgaComm& comm, uint32_t settleMs) {
             lastPrint = millis();
             FpgaReading r = comm.getLatest();
             if (r.valid) {
-                Serial.printf("\n  │    [%lus] FPGA: %.2f L/min",
-                              (millis() - start) / 1000, r.flowLmin);
+                Serial.printf("\n  │    [%lus] FPGA: %.2f L/min | Kp: %.2f, Ki: %.2f, Kd: %.2f | U_ctrl: %.2f | Status: %02X",
+                              (millis() - start) / 1000, r.flowLmin, 
+                              r.kp_raw / 256.0f, r.ki_raw / 256.0f, r.kd_raw / 256.0f, r.u_raw / 256.0f, r.status);
             }
         }
     }

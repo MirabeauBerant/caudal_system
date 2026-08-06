@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "meters": {
+      "$meterId": {
+        "telemetry": {
+          ".read": true,
+          ".write": true
+        },
+        "control": {
+          ".read": true,
+          ".write": true
+        }
+      }
+    }
+  }
+}

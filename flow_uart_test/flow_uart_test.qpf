@@ -1,0 +1,4 @@
+QUARTUS_VERSION = "24.1"
+DATE = "03:50:00  August 01, 2026"
+
+PROJECT_REVISION = "flow_uart_test"

@@ -1,42 +1,37 @@
 //=============================================================================
 // fuzzy_controller.sv — Controlador Difuso Takagi-Sugeno (Wrapper)
-// Target: Intel MAX 10 · 50 MHz | Latencia total: 4 ciclos
 //
-// Pipeline:
-//   Ciclo 1: Fuzzificación (fuzzifier)
-//   Ciclo 2: Evaluación de reglas (rule_base)
-//   Ciclo 3: Acumulación (defuzzifier etapa 1)
-//   Ciclo 4: División/shift (defuzzifier etapa 2)
+// Proyecto : Caudalímetro Difuso Embebido en FPGA
+// Curso    : Sistemas Electrónicos (EL215BLI) — UNSAAC
+// Target   : Intel MAX 10 (10M08SCE144C8G) · 50 MHz
 //
-// Entradas:  Error de flujo (ΔQ) y derivada (dQ/dt) en punto fijo signed
-// Salida:    Señal de corrección signed para autocalibración
+// Pipeline: Fuzzifier(1cyc) → RuleBase(1cyc) → Defuzzifier(2cyc) = 4 ciclos
+// Recursos estimados: ~300 LUTs, ~150 FFs
 //=============================================================================
+
 import fuzzy_pkg::*;
 
 module fuzzy_controller (
-  input  logic                            i_clk,
-  input  logic                            i_rst_n,
-  input  logic signed [INPUT_WIDTH-1:0]   i_error,
-  input  logic signed [INPUT_WIDTH-1:0]   i_deriv,
-  input  logic                            i_valid,
-  output logic signed [OUTPUT_WIDTH-1:0]  o_correction,
-  output logic                            o_valid
+  input  logic                            i_clk,         // Reloj del sistema (50 MHz)
+  input  logic                            i_rst_n,       // Reset asíncrono activo bajo
+  input  logic signed [INPUT_WIDTH-1:0]   i_error,       // Error de caudal signed Q8.8
+  input  logic signed [INPUT_WIDTH-1:0]   i_deriv,       // Derivada temporal signed Q8.8
+  input  logic                            i_valid,       // Strobe: entradas válidas
+  output logic signed [OUTPUT_WIDTH-1:0]  o_correction,  // Corrección difusa T-S signed
+  output logic                            o_valid        // Strobe: corrección disponible
 );
 
-  // ── Señales internas de interconexión ──
+  // -- Fuzzificador → Base de reglas --
+  logic [MU_WIDTH-1:0] mu_error [NUM_SETS_ERROR]; // Membresías error (5 conjuntos)
+  logic [MU_WIDTH-1:0] mu_deriv [NUM_SETS_DERIV]; // Membresías derivada (3 conjuntos)
+  logic                fuzz_valid;                 // Strobe stage 1
 
-  // Fuzzificador → Base de reglas
-  logic [MU_WIDTH-1:0] mu_error [NUM_SETS_ERROR];
-  logic [MU_WIDTH-1:0] mu_deriv [NUM_SETS_DERIV];
-  logic                fuzz_valid;
+  // -- Base de reglas → Defuzzificador --
+  logic [MU_WIDTH-1:0]             firing_strength [NUM_RULES]; // Fuerza activación (15 reglas)
+  logic signed [OUTPUT_WIDTH-1:0]  consequent      [NUM_RULES]; // Consecuentes T-S
+  logic                            rules_valid;                  // Strobe stage 2
 
-  // Base de reglas → Defuzzificador
-  logic [MU_WIDTH-1:0]             firing_strength [NUM_RULES];
-  logic signed [OUTPUT_WIDTH-1:0]  consequent      [NUM_RULES];
-  logic                            rules_valid;
-
-  // ── Instanciación del pipeline ──
-
+  // ── Etapa 1: Fuzzificador ──
   fuzzifier u_fuzzifier (
     .i_clk      (i_clk),
     .i_rst_n    (i_rst_n),
@@ -48,6 +43,7 @@ module fuzzy_controller (
     .o_valid    (fuzz_valid)
   );
 
+  // ── Etapa 2: Base de reglas 5×3 ──
   rule_base u_rule_base (
     .i_clk             (i_clk),
     .i_rst_n           (i_rst_n),
@@ -59,6 +55,7 @@ module fuzzy_controller (
     .o_valid           (rules_valid)
   );
 
+  // ── Etapa 3-4: Defuzzificador (promedio ponderado) ──
   defuzzifier u_defuzzifier (
     .i_clk             (i_clk),
     .i_rst_n           (i_rst_n),

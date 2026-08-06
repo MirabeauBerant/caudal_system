@@ -1,0 +1,166 @@
+# vsim -c -onfinish exit -pli "C:/Users/MirabeauProBook/AppData/Local/Programs/Python/Python312/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.tb_temp_display_cocotb -do "run -all; quit" 
+# Start time: 03:18:14 on Jul 26,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vsim-3865) Due to PLI being present, global +acc is being enabled automatically. This will cause your simulation to run very slowly. Please use vsim -no_autoacc to disable this feature. This feature is now deprecated and will be removed from future releases.
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# ** Note: (vopt-143) Recognized 1 FSM in module "ads1115_ctrl(fast)".
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
+# //  Questa Intel Starter FPGA Edition-64
+# //  Version 2024.3 win64 Sep 10 2024
+# //
+# // Unpublished work. Copyright 2024 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.tb_temp_display_cocotb(fast)
+# Loading work.fopid_pkg(fast)
+# Loading work.fuzzy_pkg(fast)
+# Loading work.caudal_system_top_sv_unit(fast)
+# Loading work.caudal_system_top(fast)
+# Loading work.clk_divider(fast)
+# Loading work.pulse_detector(fast)
+# Loading work.freq_counter(fast)
+# Loading work.ema_filter(fast)
+# Loading work.ema_filter(fast__1)
+# Loading work.auto_calibrator_sv_unit(fast)
+# Loading work.auto_calibrator(fast)
+# Loading work.fuzzy_supervisor_sv_unit(fast)
+# Loading work.fuzzy_supervisor(fast)
+# Loading work.fuzzifier_sv_unit(fast)
+# Loading work.fuzzifier(fast)
+# Loading work.defuzzifier_sv_unit(fast)
+# Loading work.defuzzifier(fast)
+# Loading work.fopid_coeffs_pkg(fast)
+# Loading work.fopid_core_sv_unit(fast)
+# Loading work.fopid_core(fast)
+# Loading work.biquad_cascade(fast)
+# Loading work.pwm_generator(fast)
+# Loading work.i2c_master(fast)
+# Loading work.ads1115_ctrl(fast)
+# Loading work.pt100_linearizer(fast)
+# Loading work.kalman_temp(fast)
+# Loading work.seven_seg_driver(fast)
+# Loading work.led_status(fast)
+# Loading work.uart_tx(fast)
+# Loading C:/Users/MirabeauProBook/AppData/Local/Programs/Python/Python312/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll
+#      -.--ns INFO     gpi                                ..mbed\gpi_embed.cpp:94   in _embed_init_python              Using Python 3.12.4 interpreter at C:\Users\MirabeauProBook\AppData\Local\Programs\Python\Python312\python.exe
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:79   in gpi_print_registered_impl       FLI registered
+# run -all
+#      0.00ns INFO     cocotb                             Running on ModelSim for Questa Intel Starter FPGA Edition-64 version 2024.1 2024.09
+# 
+#      0.00ns INFO     cocotb                             Seeding Python random module with 1785053900
+# 
+#      0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from C:\Users\MirabeauProBook\AppData\Local\Programs\Python\Python312\Lib\site-packages\cocotb
+# 
+#      0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+# 
+#      0.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\AppData\Local\Programs\Python\Python312\Lib\site-packages\cocotb\_init.py:102: DeprecationWarning: COCOTB_TESTCASE is deprecated in favor of COCOTB_TEST_FILTER
+# 
+#                                                           _setup_regression_manager()
+# 
+#      0.00ns INFO     cocotb                             Running tests
+# 
+#      0.00ns INFO     cocotb.regression                  running test_temp_display.test_01_temp_pipeline_i2c_bfm (1/1)
+# 
+#                                                             Inyecta valores ADC via I2C BFM y verifica todas las etapas del pipeline.
+# 
+#      0.00ns INFO     cocotb.tb_temp_display_cocotb      ======================================================================
+# 
+#      0.00ns INFO     cocotb.tb_temp_display_cocotb        TEST 01: Pipeline de Temperatura con I2C Slave BFM
+# 
+#      0.00ns INFO     cocotb.tb_temp_display_cocotb      ======================================================================
+# 
+#      0.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:355: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+# 
+#                                                           cocotb.start_soon(Clock(dut.i_clk_50mhz, CLK_PERIOD_NS, units="ns").start())
+# 
+#      0.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:359: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+# 
+#                                                           await Timer(CLK_PERIOD_NS * 100, units="ns")
+# 
+#   2000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:361: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+# 
+#                                                           await Timer(CLK_PERIOD_NS * 50, units="ns")
+# 
+#   3000.00ns INFO     cocotb.tb_temp_display_cocotb      [SW] Display mode=1, i_sw[1:0]=0b10 (negado)
+# 
+#   3000.00ns INFO     cocotb.tb_temp_display_cocotb      [I2C-BFM] ADC value programado: 7130 (0x1BDA)
+# 
+#   3000.00ns INFO     cocotb.tb_temp_display_cocotb        Temperatura objetivo: 25.0C -> ADC counts: 7130
+# 
+#   3000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:399: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+# 
+#                                                           await Timer(total_ns, units="ns")
+# 
+# 603000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:476: DeprecationWarning: `logic_array.binstr` getter is deprecated. Use `str(logic_array)` instead.
+# 
+#                                                           raw_val_str = dut.o_obs_adc_raw.value.binstr
+# 
+# 603000.00ns INFO     cocotb.tb_temp_display_cocotb      ADC Raw binstr: 1111111111111111
+# 
+# 603000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:478: DeprecationWarning: `logic_array.signed_integer` getter is deprecated. Use `logic_array.to_signed()` instead.
+# 
+#                                                           adc_raw_obs = int(dut.o_obs_adc_raw.value.signed_integer)
+# 
+# 603000.00ns ERROR    cocotb.tb_temp_display_cocotb        [FAIL] ADC Raw capturado: ADC=-1 (esperado ~7130, D=7131)
+# 
+# FOPID DEBUG [1003800000]: error=-102, Kp=98298, Ki=52434, Kd=19661, u_p=-153, int_out=-107, u_i=-86, dif_out=-99, u_d=-30, total=-269
+# 1403000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:491: DeprecationWarning: `logic_array.signed_integer` getter is deprecated. Use `logic_array.to_signed()` instead.
+# 
+#                                                            temp_kal_q88 = int(dut.o_obs_temp_kalman.value.signed_integer)
+# 
+# 1403000.00ns ERROR    cocotb.tb_temp_display_cocotb        [FAIL] Kalman convergido a 25C: T_kalman=0.09C (esperado ~25.0C)
+# 
+# 1403000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:407: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+# 
+#                                                            await Timer(total_ns, units="ns")
+# 
+# 1422200.00ns ERROR    cocotb.tb_temp_display_cocotb        [FAIL] Display muestra temperatura: Display=0.09C (esperado ~25.0C)
+# 
+# 1422200.00ns INFO     cocotb.tb_temp_display_cocotb      ======================================================================
+# 
+# 1422200.00ns INFO     cocotb.tb_temp_display_cocotb        RESUMEN: 0/3 pruebas pasaron (3 fallaron)
+# 
+# 1422200.00ns INFO     cocotb.tb_temp_display_cocotb      ======================================================================
+# 
+# 1422200.00ns WARNING  ..fm.test_01_temp_pipeline_i2c_bfm Test 01 falló
+# 
+#                                                          Traceback (most recent call last):
+# 
+#                                                            File "C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py", line 513, in test_01_temp_pipeline_i2c_bfm
+# 
+#                                                              assert sb.summary(), "Test 01 falló"
+# 
+#                                                                     ^^^^^^^^^^^^
+# 
+#                                                          AssertionError: Test 01 falló
+# 
+# 1422200.00ns WARNING  cocotb.regression                  test_temp_display.test_01_temp_pipeline_i2c_bfm failed
+# 
+# 1422200.00ns INFO     cocotb.regression                  *********************************************************************************************************
+# 
+#                                                          ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 
+#                                                          *********************************************************************************************************
+# 
+#                                                          ** test_temp_display.test_01_temp_pipeline_i2c_bfm   FAIL     1422200.00          54.82      25944.62  **
+# 
+#                                                          *********************************************************************************************************
+# 
+#                                                          ** TESTS=1 PASS=0 FAIL=1 SKIP=0                               1422200.00          54.83      25937.07  **
+# 
+#                                                          *********************************************************************************************************
+# 
+# ** Note: $finish    : C://Users//MirabeauProBook//Documents//Quartus//SystemVerilog//caudal_system_mirabeau//rtl//fopid_core.sv(199)
+#    Time: 1422200 ns  Iteration: 0  Instance: /tb_temp_display_cocotb
+# End time: 03:19:15 on Jul 26,2026, Elapsed time: 0:01:01
+# Errors: 0, Warnings: 2

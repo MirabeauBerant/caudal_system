@@ -1,0 +1,12 @@
+BEGIN 1:caudal_system_top:fast:top
+    w_flow_cal :  1:tb_temp_display_cocotb:fast:top
+    w_adc_raw :  1:tb_temp_display_cocotb:fast:top
+    w_sw_pos :  1:tb_temp_display_cocotb:fast:top
+    w_temp_linear :  1:tb_temp_display_cocotb:fast:top
+    w_temp_kalman :  1:tb_temp_display_cocotb:fast:top
+    w_display_val :  1:tb_temp_display_cocotb:fast:top
+    w_setpoint :  1:tb_temp_display_cocotb:fast:top
+    w_adc_valid :  1:tb_temp_display_cocotb:fast:top
+    w_temp_lin_valid :  1:tb_temp_display_cocotb:fast:top
+    w_temp_kal_valid :  1:tb_temp_display_cocotb:fast:top
+END 

@@ -10,10 +10,15 @@
 #include <Arduino.h>
 #include "config.h"
 
-/// Estructura de una lectura individual de la FPGA.
+/// Estructura de una lectura individual de la FPGA (Trama 13 bytes).
 struct FpgaReading {
-    uint16_t raw;          // Valor crudo Q8.8 (MSB << 8 | LSB)
+    uint16_t raw;          // Valor crudo Q8.8 (Caudal)
     float    flowLmin;     // Caudal decodificado en L/min
+    uint16_t kp_raw;       // Kp efectivo (Q8.8)
+    uint16_t ki_raw;       // Ki efectivo (Q8.8)
+    uint16_t kd_raw;       // Kd efectivo (Q8.8)
+    int16_t  u_raw;        // Acción de control (Q8.8 con signo)
+    uint8_t  status;       // Status flags: ALERT, WARN, OK
     uint32_t timestampMs;  // Tiempo de recepción (millis())
     bool     valid;        // true si la lectura fue decodificada correctamente
 };
@@ -72,7 +77,7 @@ private:
     HardwareSerial* m_serial = nullptr;
 
     // Máquina de estados de recepción UART.
-    uint8_t  m_rxBuffer[2];
+    uint8_t  m_rxBuffer[13];
     uint8_t  m_rxCount     = 0;
     uint32_t m_lastByteMs  = 0;
 
@@ -82,5 +87,7 @@ private:
     int      m_historyCount = 0;
     uint32_t m_totalReadings = 0;
 
-    void pushReading(uint16_t raw);
+    void pushReading(const FpgaReading& reading);
+    uint8_t crc8_maxim(uint8_t data_in, uint8_t crc_in);
+    uint8_t calc_packet_crc(const uint8_t* pkt);
 };

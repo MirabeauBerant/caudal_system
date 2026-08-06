@@ -1,0 +1,906 @@
+m255
+K4
+z2
+Z0 !s12c _opt1
+Z1 !s99 nomlopt
+R0
+R1
+!s12c _opt
+R1
+!s11f vlog 2024.3 2024.09, Sep 10 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z2 dC:/Users/MirabeauProBook/Documents/Quartus/SystemVerilog/caudal_system_mirabeau/sim
+T_opt1
+!s110 1784253776
+VT4b?1K26T63z6m;jS;<PO1
+04 18 4 work tb_pt100_subsystem fast 0
+=1-5c60ba74f1d5-6a598d4f-86-2af0
+R1
+Z3 !s12f OEM100
+Z4 !s12b OEM100
+!s124 OEM10U3 
+Z5 !s135 nogc
+Z6 o-quiet -auto_acc_if_foreign -work work
+Z7 tCvgOpt 0
+n@_opt1
+Z8 OL;O;2024.3;79
+R2
+vauto_calibrator
+Z9 2../rtl/auto_calibrator.sv
+Z10 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+Z11 DXx4 work 9 fuzzy_pkg 0 22 AZccYU9oCCaLfhP:VjTlg3
+DXx4 work 23 auto_calibrator_sv_unit 0 22 UaK6bEB8j4Gg0Q:@iXNdG2
+Z12 !s110 1784265549
+Z13 VDg1SIo80bB@j0V0VzS_@n1
+r1
+!s85 0
+!i10b 1
+!s100 eBd>:I`_ejAXhikBW5CET1
+IUEFGXM5Z=iM81>X03MAnb1
+!s105 auto_calibrator_sv_unit
+S1
+R2
+Z14 w1780016397
+Z15 8../rtl/auto_calibrator.sv
+Z16 F../rtl/auto_calibrator.sv
+!i122 45
+L0 40 204
+Z17 OL;L;2024.3;79
+31
+Z18 !s108 1784265549.000000
+Z19 !s107 ../rtl/auto_calibrator.sv|
+Z20 !s90 -sv|../rtl/auto_calibrator.sv|
+!i113 0
+Z21 o-sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R7
+Xauto_calibrator_sv_unit
+R9
+R10
+R11
+R12
+VUaK6bEB8j4Gg0Q:@iXNdG2
+r1
+!s85 0
+!i10b 1
+!s100 TA8O8^m`ohKH``3;YD@2i2
+IUaK6bEB8j4Gg0Q:@iXNdG2
+!i103 1
+S1
+R2
+R14
+R15
+R16
+!i122 45
+L0 38 0
+R17
+31
+R18
+R19
+R20
+!i113 0
+R21
+R7
+vbiquad_cascade
+2../rtl/biquad_cascade.sv
+R10
+Z22 !s110 1784265544
+!i10b 1
+!s100 @7EDM;zJ;FVYI[^i>Oin70
+I@n@UZkSoBfjd5@cBbe;Za2
+S1
+R2
+w1784259885
+8../rtl/biquad_cascade.sv
+F../rtl/biquad_cascade.sv
+!i122 34
+L0 5 170
+R13
+R17
+r1
+!s85 0
+31
+Z23 !s108 1784265544.000000
+!s107 ../rtl/biquad_cascade.sv|
+!s90 -sv|../rtl/biquad_cascade.sv|
+!i113 0
+R21
+R7
+vcaudal_system_top
+Z24 2../rtl/caudal_system_top.sv
+R10
+R11
+Z25 DXx4 work 9 fopid_pkg 0 22 68j>Y:n9EcbcelQzM[<5>1
+DXx4 work 25 caudal_system_top_sv_unit 0 22 0]YP7LQ<j<d2IbCcoFmmK2
+Z26 !s110 1784265552
+R13
+r1
+!s85 0
+!i10b 1
+!s100 5?^Xc3<8573jLCUm<Vm0C0
+Ig3`YBk7XlAT4M6VBkn6__2
+!s105 caudal_system_top_sv_unit
+S1
+R2
+Z27 w1784253696
+Z28 8../rtl/caudal_system_top.sv
+Z29 F../rtl/caudal_system_top.sv
+!i122 50
+L0 49 528
+R17
+31
+Z30 !s108 1784265552.000000
+Z31 !s107 ../rtl/caudal_system_top.sv|
+Z32 !s90 -sv|../rtl/caudal_system_top.sv|
+!i113 0
+R21
+R7
+Xcaudal_system_top_sv_unit
+R24
+R10
+R11
+R25
+R26
+V0]YP7LQ<j<d2IbCcoFmmK2
+r1
+!s85 0
+!i10b 1
+!s100 JZC?Kca]oLb3V4zY0_9F10
+I0]YP7LQ<j<d2IbCcoFmmK2
+!i103 1
+S1
+R2
+R27
+R28
+R29
+!i122 50
+L0 46 0
+R17
+31
+R30
+R31
+R32
+!i113 0
+R21
+R7
+vclk_divider
+2../rtl/clk_divider.sv
+R10
+Z33 !s110 1784265548
+!i10b 1
+!s100 YNJk91eC>7oFHA0?SHEoj2
+I2k4lh30QPTV>`42JHPgLQ2
+S1
+R2
+w1778516010
+8../rtl/clk_divider.sv
+F../rtl/clk_divider.sv
+!i122 41
+L0 25 41
+R13
+R17
+r1
+!s85 0
+31
+Z34 !s108 1784265547.000000
+!s107 ../rtl/clk_divider.sv|
+!s90 -sv|../rtl/clk_divider.sv|
+!i113 0
+R21
+R7
+vdefuzzifier
+Z35 2../rtl/defuzzifier.sv
+R10
+R11
+DXx4 work 19 defuzzifier_sv_unit 0 22 nPEadi[hNKGG^QQOhn:L43
+Z36 !s110 1784265546
+R13
+r1
+!s85 0
+!i10b 1
+!s100 `WjVXM2A;bhBIigk@L8><3
+I2E_W3WNGLeoDZ`PmaI?1S3
+!s105 defuzzifier_sv_unit
+S1
+R2
+Z37 w1784258533
+Z38 8../rtl/defuzzifier.sv
+Z39 F../rtl/defuzzifier.sv
+!i122 38
+L0 25 155
+R17
+31
+Z40 !s108 1784265546.000000
+Z41 !s107 ../rtl/defuzzifier.sv|
+Z42 !s90 -sv|../rtl/defuzzifier.sv|
+!i113 0
+R21
+R7
+Xdefuzzifier_sv_unit
+R35
+R10
+R11
+R36
+VnPEadi[hNKGG^QQOhn:L43
+r1
+!s85 0
+!i10b 1
+!s100 R;IAjfWoQ>eaMaXHHeFd42
+InPEadi[hNKGG^QQOhn:L43
+!i103 1
+S1
+R2
+R37
+R38
+R39
+!i122 38
+Z43 L0 23 0
+R17
+31
+R40
+R41
+R42
+!i113 0
+R21
+R7
+vema_filter
+2../rtl/ema_filter.sv
+R10
+R12
+!i10b 1
+!s100 RU:dioNXF<1SX[3[jhCBO3
+IRm7M1OmHBC[SeCJJz`fmH1
+S1
+R2
+w1778516355
+8../rtl/ema_filter.sv
+F../rtl/ema_filter.sv
+!i122 44
+L0 32 80
+R13
+R17
+r1
+!s85 0
+31
+R18
+!s107 ../rtl/ema_filter.sv|
+!s90 -sv|../rtl/ema_filter.sv|
+!i113 0
+R21
+R7
+Xfopid_coeffs_pkg
+2../rtl/fopid_coeffs_pkg.sv
+R10
+Z44 !s110 1784265543
+!i10b 1
+!s100 IHOdP5K]ZVA2M_<ghl4P93
+IGdOOoI<6zN@K>[DB4]=WP1
+S1
+R2
+w1782455384
+8../rtl/fopid_coeffs_pkg.sv
+F../rtl/fopid_coeffs_pkg.sv
+!i122 32
+L0 5 0
+VGdOOoI<6zN@K>[DB4]=WP1
+R17
+r1
+!s85 0
+31
+Z45 !s108 1784265543.000000
+!s107 ../rtl/fopid_coeffs_pkg.sv|
+!s90 -sv|../rtl/fopid_coeffs_pkg.sv|
+!i113 0
+R21
+R7
+vfopid_core
+Z46 2../rtl/fopid_core.sv
+R10
+R25
+Z47 DXx4 work 16 fopid_coeffs_pkg 0 22 GdOOoI<6zN@K>[DB4]=WP1
+DXx4 work 18 fopid_core_sv_unit 0 22 ?TK16:mfk8]V[TJA^U>033
+Z48 !s110 1784265545
+R13
+r1
+!s85 0
+!i10b 1
+!s100 Am?nLB<4?:dAm=UM71OS]2
+IdkCeHz@`^RXOCi<Wk`8o61
+!s105 fopid_core_sv_unit
+S1
+R2
+Z49 w1784258580
+Z50 8../rtl/fopid_core.sv
+Z51 F../rtl/fopid_core.sv
+!i122 35
+L0 7 171
+R17
+31
+Z52 !s108 1784265545.000000
+Z53 !s107 ../rtl/fopid_core.sv|
+Z54 !s90 -sv|../rtl/fopid_core.sv|
+!i113 0
+R21
+R7
+Xfopid_core_sv_unit
+R46
+R10
+R25
+R47
+R48
+V?TK16:mfk8]V[TJA^U>033
+r1
+!s85 0
+!i10b 1
+!s100 8l@GGCjzLkAZdLg[oJf=B0
+I?TK16:mfk8]V[TJA^U>033
+!i103 1
+S1
+R2
+R49
+R50
+R51
+!i122 35
+L0 4 0
+R17
+31
+R52
+R53
+R54
+!i113 0
+R21
+R7
+Xfopid_pkg
+2../rtl/fopid_pkg.sv
+R10
+R44
+!i10b 1
+!s100 TVkeX]QV?_d2b6Lhki@kk3
+I68j>Y:n9EcbcelQzM[<5>1
+S1
+R2
+w1782455642
+8../rtl/fopid_pkg.sv
+F../rtl/fopid_pkg.sv
+!i122 31
+Z55 L0 12 0
+V68j>Y:n9EcbcelQzM[<5>1
+R17
+r1
+!s85 0
+31
+R45
+!s107 ../rtl/fopid_pkg.sv|
+!s90 -sv|../rtl/fopid_pkg.sv|
+!i113 0
+R21
+R7
+vfreq_counter
+2../rtl/freq_counter.sv
+R10
+R33
+!i10b 1
+!s100 agL0LBffZc;Yjh1T6NNc02
+Im>2CXe4WHF;Q2f<UHf^kL1
+S1
+R2
+w1778516353
+8../rtl/freq_counter.sv
+F../rtl/freq_counter.sv
+!i122 43
+L0 31 57
+R13
+R17
+r1
+!s85 0
+31
+Z56 !s108 1784265548.000000
+!s107 ../rtl/freq_counter.sv|
+!s90 -sv|../rtl/freq_counter.sv|
+!i113 0
+R21
+R7
+vfuzzifier
+Z57 2../rtl/fuzzifier.sv
+R10
+R11
+DXx4 work 17 fuzzifier_sv_unit 0 22 9`MEk;GeSM]lbeAg4RTDU3
+R48
+R13
+r1
+!s85 0
+!i10b 1
+!s100 017IJ:D[MOXnNX@^h:U6<0
+IO9KjhHnQ2H@^NPem^1n:h3
+!s105 fuzzifier_sv_unit
+S1
+R2
+Z58 w1784259916
+Z59 8../rtl/fuzzifier.sv
+Z60 F../rtl/fuzzifier.sv
+!i122 36
+L0 23 191
+R17
+31
+R52
+Z61 !s107 ../rtl/fuzzifier.sv|
+Z62 !s90 -sv|../rtl/fuzzifier.sv|
+!i113 0
+R21
+R7
+Xfuzzifier_sv_unit
+R57
+R10
+R11
+R48
+V9`MEk;GeSM]lbeAg4RTDU3
+r1
+!s85 0
+!i10b 1
+!s100 UHJGQ[[8?ioO:9ZXUJLOV1
+I9`MEk;GeSM]lbeAg4RTDU3
+!i103 1
+S1
+R2
+R58
+R59
+R60
+!i122 36
+L0 21 0
+R17
+31
+R52
+R61
+R62
+!i113 0
+R21
+R7
+vfuzzy_controller
+Z63 2../rtl/fuzzy_controller.sv
+R10
+R11
+DXx4 work 24 fuzzy_controller_sv_unit 0 22 fiD2WXnM_a18OcoKb;BZ[1
+Z64 !s110 1784265547
+R13
+r1
+!s85 0
+!i10b 1
+!s100 G@6XBUjojnP2=gS8Z0?KC1
+IZDPRKYECLdULaH[bDGQ=83
+!s105 fuzzy_controller_sv_unit
+S1
+R2
+Z65 w1778516494
+Z66 8../rtl/fuzzy_controller.sv
+Z67 F../rtl/fuzzy_controller.sv
+!i122 40
+L0 14 56
+R17
+31
+R34
+Z68 !s107 ../rtl/fuzzy_controller.sv|
+Z69 !s90 -sv|../rtl/fuzzy_controller.sv|
+!i113 0
+R21
+R7
+Xfuzzy_controller_sv_unit
+R63
+R10
+R11
+R64
+VfiD2WXnM_a18OcoKb;BZ[1
+r1
+!s85 0
+!i10b 1
+!s100 lF=YCYRa6;d1B<98Z2=R<2
+IfiD2WXnM_a18OcoKb;BZ[1
+!i103 1
+S1
+R2
+R65
+R66
+R67
+!i122 40
+R55
+R17
+31
+R34
+R68
+R69
+!i113 0
+R21
+R7
+Xfuzzy_pkg
+2../rtl/fuzzy_pkg.sv
+R10
+R22
+!i10b 1
+!s100 Q;0zP[h@iXUQ4MNlklNl_3
+IAZccYU9oCCaLfhP:VjTlg3
+S1
+R2
+w1782453445
+8../rtl/fuzzy_pkg.sv
+F../rtl/fuzzy_pkg.sv
+!i122 33
+L0 25 0
+VAZccYU9oCCaLfhP:VjTlg3
+R17
+r1
+!s85 0
+31
+R23
+!s107 ../rtl/fuzzy_pkg.sv|
+!s90 -sv|../rtl/fuzzy_pkg.sv|
+!i113 0
+R21
+R7
+vfuzzy_supervisor
+Z70 2../rtl/fuzzy_supervisor.sv
+R10
+R11
+DXx4 work 24 fuzzy_supervisor_sv_unit 0 22 iHWG]>4zCOn<QD0MA4Ng;3
+R64
+R13
+r1
+!s85 0
+!i10b 1
+!s100 le=38Qk]LYgm=SYP0KRTb1
+IHCD2?zgQ[4RX=N:=b<TJj3
+!s105 fuzzy_supervisor_sv_unit
+S1
+R2
+Z71 w1782453451
+Z72 8../rtl/fuzzy_supervisor.sv
+Z73 F../rtl/fuzzy_supervisor.sv
+!i122 39
+L0 15 104
+R17
+31
+R34
+Z74 !s107 ../rtl/fuzzy_supervisor.sv|
+Z75 !s90 -sv|../rtl/fuzzy_supervisor.sv|
+!i113 0
+R21
+R7
+Xfuzzy_supervisor_sv_unit
+R70
+R10
+R11
+R64
+ViHWG]>4zCOn<QD0MA4Ng;3
+r1
+!s85 0
+!i10b 1
+!s100 kTQcGeAg5WPhm[Z8KAP3I2
+IiHWG]>4zCOn<QD0MA4Ng;3
+!i103 1
+S1
+R2
+R71
+R72
+R73
+!i122 39
+L0 13 0
+R17
+31
+R34
+R74
+R75
+!i113 0
+R21
+R7
+vkalman_temp
+2../rtl/kalman_temp.sv
+R10
+Z76 !s110 1784253773
+!i10b 1
+!s100 5@@Og8<AZ85o<4;6PdaG01
+I7OWXTo:MbS@Ni@9H6BM@Y2
+S1
+R2
+w1784252972
+8../rtl/kalman_temp.sv
+F../rtl/kalman_temp.sv
+!i122 29
+L0 41 78
+R13
+R17
+r1
+!s85 0
+31
+Z77 !s108 1784253773.000000
+!s107 ../rtl/kalman_temp.sv|
+!s90 -sv|../rtl/kalman_temp.sv|
+!i113 0
+R21
+R7
+vled_status
+2../rtl/led_status.sv
+R10
+Z78 !s110 1784265551
+!i10b 1
+!s100 i`aXF3A:MEln@T]2[l;RA2
+Ic@YSo9dYd86?iVR]hGdUo0
+S1
+R2
+w1778516577
+8../rtl/led_status.sv
+F../rtl/led_status.sv
+!i122 47
+L0 18 79
+R13
+R17
+r1
+!s85 0
+31
+Z79 !s108 1784265550.000000
+!s107 ../rtl/led_status.sv|
+!s90 -sv|../rtl/led_status.sv|
+!i113 0
+R21
+R7
+vpt100_linearizer
+2../rtl/pt100_linearizer.sv
+R10
+!s110 1784253772
+!i10b 1
+!s100 AJ9;GbJB@IAmGaXb8Si;?2
+IeWfLEogVIOb`[2VWMEMNa3
+S1
+R2
+R27
+8../rtl/pt100_linearizer.sv
+F../rtl/pt100_linearizer.sv
+!i122 28
+L0 33 71
+R13
+R17
+r1
+!s85 0
+31
+!s108 1784253772.000000
+!s107 ../rtl/pt100_linearizer.sv|
+!s90 -sv|../rtl/pt100_linearizer.sv|
+!i113 0
+R21
+R7
+vpulse_detector
+2../rtl/pulse_detector.sv
+R10
+R33
+!i10b 1
+!s100 QUbMG@e]jelbG@Sm5Y3WD0
+I5dI2:A28_1lm@>=nQWQ_B2
+S1
+R2
+w1778527494
+8../rtl/pulse_detector.sv
+F../rtl/pulse_detector.sv
+!i122 42
+L0 26 84
+R13
+R17
+r1
+!s85 0
+31
+R56
+!s107 ../rtl/pulse_detector.sv|
+!s90 -sv|../rtl/pulse_detector.sv|
+!i113 0
+R21
+R7
+vpwm_generator
+2../rtl/pwm_generator.sv
+R10
+R78
+!i10b 1
+!s100 CnGf<NcJ@kL`0eCZ4AR@b3
+I>Y8TOi5lCk7[1oTQhmM8E3
+S1
+R2
+w1782453473
+8../rtl/pwm_generator.sv
+F../rtl/pwm_generator.sv
+!i122 49
+L0 20 49
+R13
+R17
+r1
+!s85 0
+31
+Z80 !s108 1784265551.000000
+!s107 ../rtl/pwm_generator.sv|
+!s90 -sv|../rtl/pwm_generator.sv|
+!i113 0
+R21
+R7
+vrule_base
+Z81 2../rtl/rule_base.sv
+R10
+R11
+DXx4 work 17 rule_base_sv_unit 0 22 F_VLGje^H:OnUnhLK1SPa3
+R36
+R13
+r1
+!s85 0
+!i10b 1
+!s100 Dk[gnFOQb54<L4MijJlzk0
+ICIGe?d@O4n4=<@d0DI=H50
+!s105 rule_base_sv_unit
+S1
+R2
+Z82 w1778767911
+Z83 8../rtl/rule_base.sv
+Z84 F../rtl/rule_base.sv
+!i122 37
+L0 25 68
+R17
+31
+R40
+Z85 !s107 ../rtl/rule_base.sv|
+Z86 !s90 -sv|../rtl/rule_base.sv|
+!i113 0
+R21
+R7
+Xrule_base_sv_unit
+R81
+R10
+R11
+R36
+VF_VLGje^H:OnUnhLK1SPa3
+r1
+!s85 0
+!i10b 1
+!s100 49jRD<ERTG>T2YB3?5dMZ1
+IF_VLGje^H:OnUnhLK1SPa3
+!i103 1
+S1
+R2
+R82
+R83
+R84
+!i122 37
+R43
+R17
+31
+R40
+R85
+R86
+!i113 0
+R21
+R7
+vseven_seg_driver
+2../rtl/seven_seg_driver.sv
+R10
+!s110 1784265550
+!i10b 1
+!s100 dX<dXQlQjL<=PL:j0VA0>3
+IF7UV:MBIbe@hZKBL8nbSc0
+S1
+R2
+w1779239719
+8../rtl/seven_seg_driver.sv
+F../rtl/seven_seg_driver.sv
+!i122 46
+L0 26 110
+R13
+R17
+r1
+!s85 0
+31
+R79
+!s107 ../rtl/seven_seg_driver.sv|
+!s90 -sv|../rtl/seven_seg_driver.sv|
+!i113 0
+R21
+R7
+vtb_caudal_system
+Z87 2tb_caudal_system.sv
+R10
+R11
+DXx4 work 24 tb_caudal_system_sv_unit 0 22 YK_gWaY7_L73IP8b][Vf71
+Z88 !s110 1784265553
+R13
+r1
+!s85 0
+!i10b 1
+!s100 mZ`o5NlU1M2WVUWzP8aMN2
+IR5a9DW>zXYVZJF_niNzLc3
+!s105 tb_caudal_system_sv_unit
+S1
+R2
+Z89 w1782453671
+Z90 8tb_caudal_system.sv
+Z91 Ftb_caudal_system.sv
+!i122 51
+L0 26 585
+R17
+31
+R30
+Z92 !s107 tb_caudal_system.sv|
+Z93 !s90 -sv|tb_caudal_system.sv|
+!i113 0
+R21
+R7
+Xtb_caudal_system_sv_unit
+R87
+R10
+R11
+R88
+VYK_gWaY7_L73IP8b][Vf71
+r1
+!s85 0
+!i10b 1
+!s100 W4ji]a6LSbSnd>S8PEBMP1
+IYK_gWaY7_L73IP8b][Vf71
+!i103 1
+S1
+R2
+R89
+R90
+R91
+!i122 51
+L0 24 0
+R17
+31
+R30
+R92
+R93
+!i113 0
+R21
+R7
+vtb_pt100_subsystem
+2tb_pt100_subsystem.sv
+R10
+R76
+!i10b 1
+!s100 Z9T^e@08f_9oGeXL>Ugb;2
+I:F=cGoY_P3JKjZc`4lR=z3
+S1
+R2
+w1784252653
+8tb_pt100_subsystem.sv
+Ftb_pt100_subsystem.sv
+!i122 30
+L0 3 106
+R13
+R17
+r1
+!s85 0
+31
+R77
+!s107 tb_pt100_subsystem.sv|
+!s90 -sv|tb_pt100_subsystem.sv|
+!i113 0
+R21
+R7
+vuart_tx
+2../rtl/uart_tx.sv
+R10
+R78
+!i10b 1
+!s100 UU0EhVYIU_1T0R^hGP2h73
+I1>;[]j_VVlhkbNCBTf2^S3
+S1
+R2
+w1778516058
+8../rtl/uart_tx.sv
+F../rtl/uart_tx.sv
+!i122 48
+L0 33 118
+R13
+R17
+r1
+!s85 0
+31
+R80
+!s107 ../rtl/uart_tx.sv|
+!s90 -sv|../rtl/uart_tx.sv|
+!i113 0
+R21
+R7

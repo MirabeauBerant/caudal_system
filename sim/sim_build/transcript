@@ -1,0 +1,125 @@
+# vsim -c -onfinish exit -pli "C:/Users/MirabeauProBook/AppData/Local/Programs/Python/Python312/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.tb_caudal_system_cocotb -do "run -all; quit" 
+# Start time: 16:30:11 on Jul 19,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vsim-3865) Due to PLI being present, global +acc is being enabled automatically. This will cause your simulation to run very slowly. Please use vsim -no_autoacc to disable this feature. This feature is now deprecated and will be removed from future releases.
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# ** Note: (vopt-143) Recognized 1 FSM in module "caudal_system_top(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "fopid_core(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "i2c_master(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "ads1115_ctrl(fast)".
+# ** Warning: C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\biquad_cascade.sv(17): (vopt-13314) Defaulting port 'i_coeff_b' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\biquad_cascade.sv(18): (vopt-13314) Defaulting port 'i_coeff_a' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Note: (vopt-143) Recognized 1 FSM in module "biquad_cascade(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "fuzzifier(fast)".
+# ** Warning: C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\defuzzifier.sv(28): (vopt-13314) Defaulting port 'i_firing_strength' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: C:\\Users\\MirabeauProBook\\Documents\\Quartus\\SystemVerilog\\caudal_system_mirabeau\\rtl\\defuzzifier.sv(29): (vopt-13314) Defaulting port 'i_consequent' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Note: (vopt-143) Recognized 1 FSM in module "defuzzifier(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "uart_tx(fast)".
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=6.
+# //  Questa Intel Starter FPGA Edition-64
+# //  Version 2024.3 win64 Sep 10 2024
+# //
+# // Unpublished work. Copyright 2024 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.tb_caudal_system_cocotb(fast)
+# Loading work.fopid_pkg(fast)
+# Loading work.fuzzy_pkg(fast)
+# Loading work.caudal_system_top_sv_unit(fast)
+# Loading work.caudal_system_top(fast)
+# Loading work.clk_divider(fast)
+# Loading work.pulse_detector(fast)
+# Loading work.freq_counter(fast)
+# Loading work.ema_filter(fast)
+# Loading work.ema_filter(fast__1)
+# Loading work.auto_calibrator_sv_unit(fast)
+# Loading work.auto_calibrator(fast)
+# Loading work.fuzzy_supervisor_sv_unit(fast)
+# Loading work.fuzzy_supervisor(fast)
+# Loading work.fuzzifier_sv_unit(fast)
+# Loading work.fuzzifier(fast)
+# Loading work.defuzzifier_sv_unit(fast)
+# Loading work.defuzzifier(fast)
+# Loading work.fopid_coeffs_pkg(fast)
+# Loading work.fopid_core_sv_unit(fast)
+# Loading work.fopid_core(fast)
+# Loading work.biquad_cascade(fast)
+# Loading work.pwm_generator(fast)
+# Loading work.i2c_master(fast)
+# Loading work.ads1115_ctrl(fast)
+# Loading work.pt100_linearizer(fast)
+# Loading work.kalman_temp(fast)
+# Loading work.seven_seg_driver(fast)
+# Loading work.led_status(fast)
+# Loading work.uart_tx(fast)
+# Loading C:/Users/MirabeauProBook/AppData/Local/Programs/Python/Python312/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll
+#      -.--ns INFO     gpi                                ..mbed\gpi_embed.cpp:94   in _embed_init_python              Using Python 3.12.4 interpreter at C:\Users\MirabeauProBook\AppData\Local\Programs\Python\Python312\python.exe
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:79   in gpi_print_registered_impl       FLI registered
+# run -all
+#      0.00ns INFO     cocotb                             Running on ModelSim for Questa Intel Starter FPGA Edition-64 version 2024.1 2024.09
+# 
+#      0.00ns INFO     cocotb                             Seeding Python random module with 1784496616
+# 
+#      0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from C:\Users\MirabeauProBook\AppData\Local\Programs\Python\Python312\Lib\site-packages\cocotb
+# 
+#      0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+# 
+#      0.00ns INFO     cocotb                             Running tests
+# 
+#      0.00ns INFO     cocotb.regression                  running test_system_integration.test_general_integration (1/1)
+# 
+#                                                             Test de Integración Completo: Lazo de Control + Interacción Digital.
+# 
+#   3000.00ns INFO     cocotb.tb_caudal_system_cocotb     === PRUEBA DE INTEGRACION GENERAL ===
+# 
+# FOPID DEBUG [1002800000]: error=2458, Kp=98449, Ki=52511, Kd=19696, u_p=3692, int_out=2572, u_i=2061, dif_out=2391, u_d=719, total=6472
+# FOPID DEBUG [2002800000]: error=1778, Kp=98625, Ki=52615, Kd=19749, u_p=2676, int_out=3053, u_i=2451, dif_out=1098, u_d=331, total=5458
+# FOPID DEBUG [3002800000]: error=996, Kp=98752, Ki=52686, Kd=19784, u_p=1501, int_out=2985, u_i=2400, dif_out=166, u_d=50, total=3951
+# FOPID DEBUG [4002800000]: error=656, Kp=98833, Ki=52729, Kd=19804, u_p=989, int_out=2948, u_i=2372, dif_out=-72, u_d=-22, total=3339
+# FOPID DEBUG [5002800000]: error=520, Kp=98886, Ki=52757, Kd=19816, u_p=785, int_out=2953, u_i=2377, dif_out=-82, u_d=-25, total=3137
+# FOPID DEBUG [6002800000]: error=486, Kp=98916, Ki=52772, Kd=19823, u_p=734, int_out=3007, u_i=2421, dif_out=-22, u_d=-7, total=3148
+# FOPID DEBUG [7002800000]: error=486, Kp=98946, Ki=52787, Kd=19830, u_p=734, int_out=3092, u_i=2490, dif_out=33, u_d=10, total=3234
+# FOPID DEBUG [8002800000]: error=452, Kp=98974, Ki=52799, Kd=19835, u_p=683, int_out=3149, u_i=2537, dif_out=28, u_d=8, total=3228
+# FOPID DEBUG [9002800000]: error=452, Kp=99002, Ki=52811, Kd=19840, u_p=683, int_out=3231, u_i=2604, dif_out=52, u_d=16, total=3303
+# FOPID DEBUG [10002800000]: error=418, Kp=99027, Ki=52823, Kd=19845, u_p=632, int_out=3282, u_i=2645, dif_out=33, u_d=10, total=3287
+# FOPID DEBUG [11002800000]: error=384, Kp=99050, Ki=52835, Kd=19850, u_p=580, int_out=3320, u_i=2677, dif_out=17, u_d=5, total=3262
+# FOPID DEBUG [12002800000]: error=384, Kp=99067, Ki=52842, Kd=19852, u_p=580, int_out=3380, u_i=2725, dif_out=35, u_d=11, total=3316
+# FOPID DEBUG [13002800000]: error=384, Kp=99090, Ki=52854, Kd=19857, u_p=581, int_out=3444, u_i=2778, dif_out=46, u_d=14, total=3373
+# FOPID DEBUG [14002800000]: error=384, Kp=99113, Ki=52866, Kd=19862, u_p=581, int_out=3511, u_i=2832, dif_out=52, u_d=16, total=3429
+# FOPID DEBUG [15002800000]: error=350, Kp=99133, Ki=52876, Kd=19867, u_p=529, int_out=3544, u_i=2859, dif_out=24, u_d=7, total=3395
+# 15003000.00ns INFO     cocotb.tb_caudal_system_cocotb     [PASS] Flujo asentado en 15.0 ms.
+# 
+# 15003000.00ns INFO     cocotb.tb_caudal_system_cocotb     Status OK LED: 0
+# 
+# 15003000.00ns INFO     cocotb.tb_caudal_system_cocotb     Test de Integración Finalizado Exitosamente.
+# 
+# 15003000.00ns INFO     cocotb.regression                  test_system_integration.test_general_integration passed
+# 
+# 15003000.00ns INFO     cocotb.regression                  **********************************************************************************************************
+# 
+#                                                           ** TEST                                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 
+#                                                           **********************************************************************************************************
+# 
+#                                                           ** test_system_integration.test_general_integration   PASS    15003000.00         575.80      26056.12  **
+# 
+#                                                           **********************************************************************************************************
+# 
+#                                                           ** TESTS=1 PASS=1 FAIL=0 SKIP=0                               15003000.00         575.80      26056.12  **
+# 
+#                                                           **********************************************************************************************************
+# 
+# ** Note: $finish    : C://Users//MirabeauProBook//Documents//Quartus//SystemVerilog//caudal_system_mirabeau//rtl//fopid_core.sv(199)
+#    Time: 15003 us  Iteration: 0  Instance: /tb_caudal_system_cocotb
+# End time: 16:39:52 on Jul 19,2026, Elapsed time: 0:09:41
+# Errors: 0, Warnings: 6

@@ -43,12 +43,17 @@ module seven_seg_driver #(
   // Parte entera: bits [15:8] del Q8.8 (rango 0-255, práctico 0-30 L/min)
   // Parte fraccionaria: bits [7:0] × 100 / 256 → centésimas de L/min
 
+  logic        w_is_negative;
+  logic [15:0] w_abs_val;
   logic [7:0]  w_integer_part;             // Parte entera del caudal (0-255)
   logic [15:0] w_frac_product;             // Producto intermedio: frac × 100
   logic [6:0]  w_frac_decimal;             // Parte fraccionaria decimal (0-99 centésimas)
 
-  assign w_integer_part = i_value[15:8];   // Extraer byte alto = parte entera del Q8.8
-  assign w_frac_product = {8'b0, i_value[7:0]} * 16'd100; // Escalar fracción: frac × 100
+  assign w_is_negative  = i_value[15];
+  assign w_abs_val      = w_is_negative ? -i_value : i_value;
+
+  assign w_integer_part = w_abs_val[15:8];   // Extraer byte alto = parte entera del Q8.8
+  assign w_frac_product = {8'b0, w_abs_val[7:0]} * 16'd100; // Escalar fracción: frac × 100
   assign w_frac_decimal = w_frac_product[15:8]; // Dividir entre 256 (>> 8) → centésimas
 
   // ═══════════════════════════════════════════════════════════════════════
@@ -57,10 +62,26 @@ module seven_seg_driver #(
   logic [3:0] w_digits [NUM_DIGITS];       // Array de 4 dígitos BCD (0-9 cada uno)
 
   always_comb begin
-    w_digits[3] = 4'(w_integer_part / 10); // Dígito 3 (MSB): decenas de L/min
-    w_digits[2] = 4'(w_integer_part % 10); // Dígito 2: unidades de L/min
-    w_digits[1] = 4'(w_frac_decimal / 10); // Dígito 1: décimas de L/min
-    w_digits[0] = 4'(w_frac_decimal % 10); // Dígito 0 (LSB): centésimas de L/min
+    if (w_is_negative) begin
+      if (w_integer_part >= 8'd10) begin
+        // Muestra -XX.X (perdemos las centésimas porque solo hay 4 dígitos)
+        w_digits[3] = 4'd10;                   // Signo menos '-'
+        w_digits[2] = 4'(w_integer_part / 10); // Decenas
+        w_digits[1] = 4'(w_integer_part % 10); // Unidades
+        w_digits[0] = 4'(w_frac_decimal / 10); // Décimas
+      end else begin
+        // Muestra -X.XX
+        w_digits[3] = 4'd10;                   // Signo menos '-'
+        w_digits[2] = 4'(w_integer_part % 10); // Unidades
+        w_digits[1] = 4'(w_frac_decimal / 10); // Décimas
+        w_digits[0] = 4'(w_frac_decimal % 10); // Centésimas
+      end
+    end else begin
+      w_digits[3] = 4'(w_integer_part / 10); // Decenas
+      w_digits[2] = 4'(w_integer_part % 10); // Unidades
+      w_digits[1] = 4'(w_frac_decimal / 10); // Décimas
+      w_digits[0] = 4'(w_frac_decimal % 10); // Centésimas
+    end
   end
 
   // ═══════════════════════════════════════════════════════════════════════
@@ -79,6 +100,7 @@ module seven_seg_driver #(
       4'd7: seg = 7'b111_1000;            // Segmentos: a,b,c ON (muestra "7")
       4'd8: seg = 7'b000_0000;            // Segmentos: todos ON (muestra "8")
       4'd9: seg = 7'b001_0000;            // Segmentos: a,b,c,d,f,g ON (muestra "9")
+      4'd10:seg = 7'b011_1111;            // Signo menos "-" (Segmento g ON)
       default: seg = 7'b111_1111;          // Todos OFF: dígito inválido → apagado
     endcase
     return {~dp, seg};                     // Punto decimal invertido (activo bajo) + segmentos
@@ -88,7 +110,7 @@ module seven_seg_driver #(
   //  Multiplexación de dígitos a ~1 kHz
   // ═══════════════════════════════════════════════════════════════════════
   // Cada dígito se enciende por 1/(REFRESH_HZ × NUM_DIGITS) segundos.
-  // A 1 kHz con 4 dígitos: cada dígito brilla 250 μs → persistencia visual OK.
+  // A 1 kHz con 4 dígitos: cada dígito brilla 250 us -> persistencia visual OK.
 
   localparam int MUX_COUNT_MAX = CLK_FREQ / (REFRESH_HZ * NUM_DIGITS) - 1; // Ciclos por slot de dígito
   localparam int MUX_WIDTH     = $clog2(MUX_COUNT_MAX + 1);                // Ancho del contador mux
@@ -116,11 +138,19 @@ module seven_seg_driver #(
   //  Salida de segmentos y habilitación del dígito activo
   // ═══════════════════════════════════════════════════════════════════════
   always_comb begin
+    automatic logic w_dp_en;
+
+    // Desplazar el punto decimal si estamos mostrando -XX.X
+    if (w_is_negative && w_integer_part >= 8'd10) begin
+      w_dp_en = (r_active_digit == 2'd2); // DP en DIG3 (unidades)
+    end else begin
+      w_dp_en = (r_active_digit == 2'd1); // DP en DIG2 (unidades)
+    end
+
     // Decodificar el dígito activo a 7 segmentos con punto decimal.
     // Se invierte el orden (~r_active_digit) para que DIG1(r=0) muestre decenas(3)
-    // y DIG4(r=3) muestre centésimas(0). Formato XX.XX.
-    o_segments = bcd_to_seg(w_digits[~r_active_digit],
-                            (r_active_digit == 2'd1)); // DP activo en DIG2 (unidades)
+    // y DIG4(r=3) muestre centésimas(0). Formato XX.XX o -XX.X.
+    o_segments = bcd_to_seg(w_digits[~r_active_digit], w_dp_en);
 
     // Supresión del cero a la izquierda (apagar DIG1 si las decenas son 0)
     if (r_active_digit == 2'd0 && w_digits[3] == 4'd0) begin

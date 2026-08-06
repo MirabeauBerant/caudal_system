@@ -1,0 +1,11 @@
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime Project File for flow_only_top
+#
+# -------------------------------------------------------------------------- #
+
+QUARTUS_VERSION = "20.1"
+DATE = "03:50:00  JULY 26, 2026"
+
+# Revisions
+PROJECT_REVISION = "flow_only_top"

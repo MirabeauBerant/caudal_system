@@ -1,0 +1,321 @@
+# vsim -c -do "run -all; quit" tb_caudal_system 
+# Start time: 01:03:28 on Jun 26,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: rtl/defuzzifier.sv(28): (vopt-13314) Defaulting port 'i_firing_strength' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: rtl/defuzzifier.sv(29): (vopt-13314) Defaulting port 'i_consequent' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
+# //  Questa Intel Starter FPGA Edition-64
+# //  Version 2024.3 win64 Sep 10 2024
+# //
+# // Unpublished work. Copyright 2024 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.fopid_pkg(fast)
+# Loading work.fopid_core_sv_unit(fast)
+# Loading work.fuzzy_pkg(fast)
+# Loading work.defuzzifier_sv_unit(fast)
+# Loading work.fuzzifier_sv_unit(fast)
+# Loading work.fuzzy_supervisor_sv_unit(fast)
+# Loading work.auto_calibrator_sv_unit(fast)
+# Loading work.caudal_system_top_sv_unit(fast)
+# Loading work.tb_caudal_system_sv_unit(fast)
+# Loading work.tb_caudal_system(fast)
+# run -all
+# ================================================================
+#   TB v2.1: Caudalimetro Difuso - 12 Escenarios Reales
+#   Placa: FPGA Init | Sensor: YF-S201
+#   WINDOW_NS = 1000000 ns (1000 us)
+# ================================================================
+# [590000] Sistema inicializado tras reset
+# 
+# --- TEST 1: Standby (sin flujo, SP=0) ---
+#   [FREQ 1000430000] freq=0 Hz, deriv=0
+#   [CAL  1000490000] flow_raw=102, flow_cal=0, error=-102, status={OK=0,W=0,A=1}
+#   [FUZZ 1000990000] dKp=2, dKi=1, dKd=0
+#   [FOPID 1001770000] Kp=384, Ki=204, Kd=76, control=-247, pwm_in=0
+#   [FREQ 2000430000] freq=0 Hz, deriv=0
+#   [CAL  2000490000] flow_raw=102, flow_cal=0, error=-102, status={OK=0,W=0,A=1}
+#   [FUZZ 2000990000] dKp=2, dKi=1, dKd=0
+#   [FOPID 2001770000] Kp=384, Ki=204, Kd=76, control=-287, pwm_in=0
+#   [PASS] T1 flow_offset: esperado~102, actual=0 (diff=102, tol=150)
+#   [PASS] T1 status (offset→fuga): status OK=0 WARN=0 ALERT=1
+# 
+# --- TEST 2: Flujo minimo (~5 pulsos/ventana, ~1 L/min) ---
+#   [FREQ 3000430000] freq=6 Hz, deriv=6
+#   [CAL  3000490000] flow_raw=136, flow_cal=0, error=120, status={OK=0,W=1,A=0}
+#   [FUZZ 3000990000] dKp=-7, dKi=-4, dKd=-2
+#   [FOPID 3001770000] Kp=383, Ki=204, Kd=76, control=178, pwm_in=1518
+#   [FREQ 4000430000] freq=5 Hz, deriv=-1
+#   [CAL  4000490000] flow_raw=170, flow_cal=0, error=86, status={OK=0,W=1,A=0}
+#   [FUZZ 4000990000] dKp=-2, dKi=-1, dKd=0
+#   [FOPID 4001770000] Kp=383, Ki=204, Kd=76, control=134, pwm_in=1143
+#   [FREQ 5000430000] freq=5 Hz, deriv=0
+#   [CAL  5000490000] flow_raw=170, flow_cal=0, error=86, status={OK=0,W=1,A=0}
+#   [FUZZ 5000990000] dKp=-2, dKi=-1, dKd=0
+#   [FOPID 5001770000] Kp=383, Ki=204, Kd=76, control=184, pwm_in=1570
+#   [FREQ 6000430000] freq=5 Hz, deriv=0
+#   [CAL  6000490000] flow_raw=204, flow_cal=0, error=52, status={OK=0,W=1,A=0}
+#   [FUZZ 6000990000] dKp=-1, dKi=0, dKd=0
+#   [FOPID 6001770000] Kp=383, Ki=204, Kd=76, control=88, pwm_in=750
+#   [INFO] freq=5, flow_raw=204, flow_cal=0, error=52
+# 
+# --- TEST 3: Flujo bajo limpio (~34 pulsos/ventana, ~5 L/min) ---
+#   [FREQ 7000430000] freq=35 Hz, deriv=30
+#   [CAL  7000490000] flow_raw=476, flow_cal=476, error=804, status={OK=0,W=1,A=0}
+#   [FUZZ 7000990000] dKp=-31, dKi=-17, dKd=-8
+#   [FOPID 7001770000] Kp=383, Ki=204, Kd=76, control=1869, pwm_in=15948
+#   [FREQ 8000430000] freq=34 Hz, deriv=-1
+#   [CAL  8000490000] flow_raw=646, flow_cal=646, error=634, status={OK=0,W=1,A=0}
+#   [FUZZ 8000990000] dKp=-26, dKi=-14, dKd=-7
+#   [FOPID 8001770000] Kp=383, Ki=204, Kd=76, control=1659, pwm_in=14156
+#   [FREQ 9000430000] freq=34 Hz, deriv=0
+#   [CAL  9000490000] flow_raw=816, flow_cal=816, error=464, status={OK=0,W=1,A=0}
+#   [FUZZ 9000990000] dKp=-20, dKi=-11, dKd=-5
+#   [FOPID 9001770000] Kp=383, Ki=204, Kd=76, control=1555, pwm_in=13269
+#   [FREQ 10000430000] freq=34 Hz, deriv=0
+#   [CAL  10000490000] flow_raw=918, flow_cal=918, error=362, status={OK=0,W=1,A=0}
+#   [FUZZ 10000990000] dKp=-15, dKi=-8, dKd=-4
+#   [FOPID 10001770000] Kp=383, Ki=204, Kd=76, control=1237, pwm_in=10555
+#   [PASS] T3 flow~5: esperado~1258, actual=918 (diff=340, tol=600)
+#   [INFO] seg=11111111 dig=1110
+# 
+# --- TEST 4: Flujo bajo con jitter (~34 pulsos ruidosos) ---
+#   [FREQ 11000430000] freq=38 Hz, deriv=4
+#   [CAL  11000490000] flow_raw=1020, flow_cal=1020, error=260, status={OK=0,W=1,A=0}
+#   [FUZZ 11000990000] dKp=-16, dKi=-9, dKd=-4
+#   [FOPID 11001770000] Kp=383, Ki=204, Kd=76, control=978, pwm_in=8345
+#   [FREQ 12000430000] freq=37 Hz, deriv=-1
+#   [CAL  12000490000] flow_raw=1088, flow_cal=1088, error=192, status={OK=0,W=1,A=0}
+#   [FUZZ 12000990000] dKp=-12, dKi=-7, dKd=-3
+#   [FOPID 12001770000] Kp=383, Ki=204, Kd=76, control=549, pwm_in=4684
+#   [FREQ 13000430000] freq=38 Hz, deriv=1
+#   [CAL  13000490000] flow_raw=1156, flow_cal=1156, error=124, status={OK=0,W=1,A=0}
+#   [FUZZ 13000990000] dKp=-7, dKi=-4, dKd=-2
+#   [FOPID 13001770000] Kp=383, Ki=204, Kd=76, control=148, pwm_in=1262
+#   [FREQ 14000430000] freq=37 Hz, deriv=-1
+#   [CAL  14000490000] flow_raw=1224, flow_cal=1224, error=56, status={OK=0,W=1,A=0}
+#   [FUZZ 14000990000] dKp=-4, dKi=-2, dKd=-1
+#   [FOPID 14001770000] Kp=383, Ki=204, Kd=76, control=-458, pwm_in=0
+#   [INFO] freq=37 (esperado~34), flow_cal=1224
+# 
+# --- TEST 5: Flujo medio (~72 pulsos/ventana, ~10 L/min) ---
+#   [FREQ 15000430000] freq=73 Hz, deriv=36
+#   [CAL  15000490000] flow_raw=1564, flow_cal=1564, error=996, status={OK=0,W=1,A=0}
+#   [FUZZ 15000990000] dKp=-36, dKi=-20, dKd=-10
+#   [FOPID 15001770000] Kp=383, Ki=204, Kd=76, control=1337, pwm_in=11409
+#   [FREQ 16000430000] freq=74 Hz, deriv=1
+#   [CAL  16000490000] flow_raw=1802, flow_cal=1802, error=758, status={OK=0,W=1,A=0}
+#   [FUZZ 16000990000] dKp=-30, dKi=-17, dKd=-8
+#   [FOPID 16001770000] Kp=383, Ki=204, Kd=76, control=497, pwm_in=4241
+#   [FREQ 17000430000] freq=75 Hz, deriv=1
+#   [CAL  17000490000] flow_raw=2006, flow_cal=2006, error=554, status={OK=0,W=1,A=0}
+#   [FUZZ 17000990000] dKp=-25, dKi=-14, dKd=-6
+#   [FOPID 17001770000] Kp=383, Ki=204, Kd=76, control=-137, pwm_in=0
+#   [FREQ 18000430000] freq=74 Hz, deriv=-1
+#   [CAL  18000490000] flow_raw=2176, flow_cal=2176, error=384, status={OK=0,W=1,A=0}
+#   [FUZZ 18000990000] dKp=-21, dKi=-11, dKd=-5
+#   [FOPID 18001770000] Kp=383, Ki=204, Kd=76, control=-1245, pwm_in=0
+#   [PASS] T5 flow~10: esperado~2550, actual=2176 (diff=374, tol=600)
+# 
+# --- TEST 6: Flujo alto (~110 pulsos/ventana, ~15 L/min) ---
+#   [FREQ 19000430000] freq=110 Hz, deriv=36
+#   [CAL  19000490000] flow_raw=2584, flow_cal=2584, error=1256, status={OK=0,W=1,A=0}
+#   [FUZZ 19000990000] dKp=-45, dKi=-26, dKd=-13
+#   [FOPID 19001770000] Kp=383, Ki=204, Kd=76, control=209, pwm_in=1783
+#   [FREQ 20000430000] freq=113 Hz, deriv=3
+#   [CAL  20000490000] flow_raw=2924, flow_cal=2924, error=916, status={OK=0,W=1,A=0}
+#   [FUZZ 20000990000] dKp=-34, dKi=-19, dKd=-9
+#   [FOPID 20001770000] Kp=383, Ki=204, Kd=76, control=-1266, pwm_in=0
+#   [FREQ 21000430000] freq=112 Hz, deriv=-1
+#   [CAL  21000490000] flow_raw=3162, flow_cal=3162, error=678, status={OK=0,W=1,A=0}
+#   [FUZZ 21000990000] dKp=-29, dKi=-16, dKd=-8
+#   [FOPID 21001770000] Kp=383, Ki=204, Kd=76, control=-2310, pwm_in=0
+#   [FREQ 22000430000] freq=113 Hz, deriv=1
+#   [CAL  22000490000] flow_raw=3332, flow_cal=3332, error=508, status={OK=0,W=1,A=0}
+#   [FUZZ 22000990000] dKp=-24, dKi=-13, dKd=-6
+#   [FOPID 22001770000] Kp=383, Ki=204, Kd=76, control=-3913, pwm_in=0
+#   [PASS] T6 flow~15: esperado~3842, actual=3332 (diff=510, tol=600)
+# 
+# --- TEST 7: Rebotes mecanicos del sensor ---
+#   [FREQ 23000430000] freq=35 Hz, deriv=-78
+#   [CAL  23000490000] flow_raw=2822, flow_cal=2822, error=-1542, status={OK=0,W=1,A=0}
+#   [FUZZ 23000990000] dKp=64, dKi=38, dKd=20
+#   [FOPID 23001770000] Kp=384, Ki=205, Kd=77, control=-9876, pwm_in=0
+#   [FREQ 24000430000] freq=30 Hz, deriv=-5
+#   [CAL  24000490000] flow_raw=2380, flow_cal=2380, error=-1100, status={OK=0,W=1,A=0}
+#   [FUZZ 24000990000] dKp=44, dKi=25, dKd=12
+#   [FOPID 24001770000] Kp=384, Ki=205, Kd=76, control=-11089, pwm_in=0
+#   [FREQ 25000430000] freq=30 Hz, deriv=0
+#   [CAL  25000490000] flow_raw=2074, flow_cal=2074, error=-794, status={OK=0,W=1,A=0}
+#   [FUZZ 25000990000] dKp=34, dKi=19, dKd=9
+#   [FOPID 25001770000] Kp=384, Ki=205, Kd=76, control=-12751, pwm_in=0
+#   [FREQ 26000430000] freq=30 Hz, deriv=0
+#   [CAL  26000490000] flow_raw=1836, flow_cal=1836, error=-556, status={OK=0,W=1,A=0}
+#   [FUZZ 26000990000] dKp=29, dKi=16, dKd=7
+#   [FOPID 26001770000] Kp=384, Ki=204, Kd=76, control=-14218, pwm_in=0
+#   [INFO] freq=30 (esperado~30, rebotes filtrados), flow_cal=1836
+# 
+# --- TEST 8: Deteccion de FUGA (flujo sin setpoint) ---
+#   [FREQ 27000430000] freq=50 Hz, deriv=20
+#   [CAL  27000490000] flow_raw=1802, flow_cal=1802, error=-1802, status={OK=0,W=0,A=1}
+#   [FUZZ 27000990000] dKp=49, dKi=26, dKd=13
+#   [FOPID 27001770000] Kp=384, Ki=205, Kd=76, control=-19428, pwm_in=0
+#   [FREQ 28000430000] freq=52 Hz, deriv=2
+#   [CAL  28000490000] flow_raw=1836, flow_cal=1836, error=-1836, status={OK=0,W=0,A=1}
+#   [FUZZ 28000990000] dKp=49, dKi=26, dKd=13
+#   [FOPID 28001770000] Kp=384, Ki=205, Kd=76, control=-22170, pwm_in=0
+#   [FREQ 29000430000] freq=52 Hz, deriv=0
+#   [CAL  29000490000] flow_raw=1836, flow_cal=1836, error=-1836, status={OK=0,W=0,A=1}
+#   [FUZZ 29000990000] dKp=49, dKi=26, dKd=13
+#   [FOPID 29001770000] Kp=384, Ki=205, Kd=76, control=-29718, pwm_in=0
+#   [FREQ 30000430000] freq=52 Hz, deriv=0
+#   [CAL  30000490000] flow_raw=1836, flow_cal=1836, error=-1836, status={OK=0,W=0,A=1}
+#   [FUZZ 30000990000] dKp=49, dKi=26, dKd=13
+#   [FOPID 30001770000] Kp=384, Ki=205, Kd=76, control=-30904, pwm_in=0
+#   [PASS] T8 fuga: status OK=0 WARN=0 ALERT=1
+# 
+# --- TEST 9: Sin flujo con SP=10 (error alto) ---
+#   [FREQ 31000430000] freq=4 Hz, deriv=-48
+#   [CAL  31000490000] flow_raw=1428, flow_cal=1428, error=1132, status={OK=0,W=1,A=0}
+#   [FUZZ 31000990000] dKp=0, dKi=0, dKd=0
+#   [FOPID 31001770000] Kp=384, Ki=204, Kd=76, control=-24976, pwm_in=0
+#   [FREQ 32000430000] freq=0 Hz, deriv=-4
+#   [CAL  32000490000] flow_raw=1088, flow_cal=1088, error=1472, status={OK=0,W=1,A=0}
+#   [FUZZ 32000990000] dKp=-10, dKi=-5, dKd=-2
+#   [FOPID 32001770000] Kp=383, Ki=204, Kd=76, control=-25108, pwm_in=0
+#   [FREQ 33000430000] freq=0 Hz, deriv=0
+#   [CAL  33000490000] flow_raw=816, flow_cal=816, error=1744, status={OK=0,W=1,A=0}
+#   [FUZZ 33000990000] dKp=-26, dKi=-13, dKd=-6
+#   [FOPID 33001770000] Kp=383, Ki=204, Kd=76, control=-24486, pwm_in=0
+#   [FREQ 34000430000] freq=0 Hz, deriv=0
+#   [CAL  34000490000] flow_raw=646, flow_cal=646, error=1914, status={OK=0,W=1,A=0}
+#   [FUZZ 34000990000] dKp=-35, dKi=-17, dKd=-8
+#   [FOPID 34001770000] Kp=383, Ki=204, Kd=76, control=-24580, pwm_in=0
+#   [PASS] T9 error alto: status OK=0 WARN=1 ALERT=0
+# 
+# --- TEST 10: Step response (SP: 5->10->5) ---
+#   [FREQ 35000430000] freq=32 Hz, deriv=32
+#   [CAL  35000490000] flow_raw=782, flow_cal=782, error=498, status={OK=0,W=1,A=0}
+#   [FUZZ 35000990000] dKp=-21, dKi=-11, dKd=-5
+#   [FOPID 35001770000] Kp=383, Ki=204, Kd=76, control=-28075, pwm_in=0
+#   [FREQ 36000430000] freq=35 Hz, deriv=3
+#   [CAL  36000490000] flow_raw=884, flow_cal=884, error=396, status={OK=0,W=1,A=0}
+#   [FUZZ 36000990000] dKp=-19, dKi=-10, dKd=-5
+#   [FOPID 36001770000] Kp=383, Ki=204, Kd=76, control=-28244, pwm_in=0
+#   [FREQ 37000430000] freq=35 Hz, deriv=0
+#   [CAL  37000490000] flow_raw=986, flow_cal=986, error=294, status={OK=0,W=1,A=0}
+#   [FUZZ 37000990000] dKp=-14, dKi=-8, dKd=-3
+#   [FOPID 37001770000] Kp=383, Ki=204, Kd=76, control=-28750, pwm_in=0
+#   [FREQ 38000430000] freq=35 Hz, deriv=0
+#   [CAL  38000490000] flow_raw=1054, flow_cal=1054, error=226, status={OK=0,W=1,A=0}
+#   [FUZZ 38000990000] dKp=-9, dKi=-5, dKd=-2
+#   [FOPID 38001770000] Kp=383, Ki=204, Kd=76, control=-29044, pwm_in=0
+#   [STEP-A] SP=5, flow_cal=1054, error=226
+#   [FREQ 39000430000] freq=70 Hz, deriv=35
+#   [CAL  39000490000] flow_raw=1394, flow_cal=1394, error=1166, status={OK=0,W=1,A=0}
+#   [FUZZ 39000990000] dKp=-39, dKi=-22, dKd=-11
+#   [FOPID 39001770000] Kp=383, Ki=204, Kd=76, control=-27018, pwm_in=0
+#   [FREQ 40000430000] freq=74 Hz, deriv=4
+#   [CAL  40000490000] flow_raw=1700, flow_cal=1700, error=860, status={OK=0,W=1,A=0}
+#   [FUZZ 40000990000] dKp=-33, dKi=-18, dKd=-9
+#   [FOPID 40001770000] Kp=383, Ki=204, Kd=76, control=-28241, pwm_in=0
+#   [STEP-B] SP=10, flow_cal=1700, error=860
+#   [FREQ 41000430000] freq=39 Hz, deriv=-35
+#   [CAL  41000490000] flow_raw=1632, flow_cal=1632, error=-352, status={OK=0,W=1,A=0}
+#   [FUZZ 41000990000] dKp=18, dKi=10, dKd=5
+#   [FOPID 41001770000] Kp=384, Ki=204, Kd=76, control=-31061, pwm_in=0
+#   [FREQ 42000430000] freq=35 Hz, deriv=-4
+#   [CAL  42000490000] flow_raw=1530, flow_cal=1530, error=-250, status={OK=0,W=1,A=0}
+#   [FUZZ 42000990000] dKp=17, dKi=9, dKd=4
+#   [FOPID 42001770000] Kp=384, Ki=204, Kd=76, control=-30869, pwm_in=0
+#   [STEP-C] SP=5, flow_cal=1530, error=-250
+# 
+# --- TEST 11: Reset durante operacion activa ---
+#   [RST] Activando reset en medio de medicion...
+#   [PASS] T11 post-reset: flow_cal=0 (recuperado)
+#   [FREQ 43604650000] freq=1 Hz, deriv=1
+#   [CAL  43604710000] flow_raw=102, flow_cal=0, error=-102, status={OK=0,W=0,A=1}
+#   [FUZZ 43605210000] dKp=2, dKi=1, dKd=0
+#   [FOPID 43605990000] Kp=384, Ki=204, Kd=76, control=-247, pwm_in=0
+# 
+# --- TEST 12: Barrido de setpoints (0-15 L/min) ---
+#   [FREQ 44604650000] freq=0 Hz, deriv=-1
+#   [CAL  44604710000] flow_raw=102, flow_cal=0, error=-102, status={OK=0,W=0,A=1}
+#   [FUZZ 44605210000] dKp=6, dKi=3, dKd=1
+#   [FOPID 44605990000] Kp=384, Ki=204, Kd=76, control=-287, pwm_in=0
+#   [SW= 0] freq=0, flow=0
+#   [FREQ 45604650000] freq=36 Hz, deriv=36
+#   [CAL  45604710000] flow_raw=408, flow_cal=408, error=872, status={OK=0,W=1,A=0}
+#   [FUZZ 45605210000] dKp=-33, dKi=-18, dKd=-9
+#   [FOPID 45605990000] Kp=383, Ki=204, Kd=76, control=1974, pwm_in=16844
+#   [FREQ 46604650000] freq=36 Hz, deriv=0
+#   [CAL  46604710000] flow_raw=612, flow_cal=612, error=668, status={OK=0,W=1,A=0}
+#   [FUZZ 46605210000] dKp=-28, dKi=-15, dKd=-7
+#   [FOPID 46605990000] Kp=383, Ki=204, Kd=76, control=1805, pwm_in=15402
+#   [FREQ 47604650000] freq=36 Hz, deriv=0
+#   [CAL  47604710000] flow_raw=782, flow_cal=782, error=498, status={OK=0,W=1,A=0}
+#   [FUZZ 47605210000] dKp=-23, dKi=-12, dKd=-6
+#   [FOPID 47605990000] Kp=383, Ki=204, Kd=76, control=1833, pwm_in=15641
+#   [FREQ 48604650000] freq=37 Hz, deriv=1
+#   [CAL  48604710000] flow_raw=918, flow_cal=918, error=362, status={OK=0,W=1,A=0}
+#   [FUZZ 48605210000] dKp=-18, dKi=-10, dKd=-5
+#   [FOPID 48605990000] Kp=383, Ki=204, Kd=76, control=1569, pwm_in=13388
+#   [SW= 5] target_freq=34, freq_meas=37, flow_cal=918, error=362
+#   [FREQ 49604650000] freq=75 Hz, deriv=38
+#   [CAL  49604710000] flow_raw=1360, flow_cal=1360, error=1200, status={OK=0,W=1,A=0}
+#   [FUZZ 49605210000] dKp=-43, dKi=-25, dKd=-12
+#   [FOPID 49605990000] Kp=383, Ki=204, Kd=76, control=3711, pwm_in=31667
+#   [FREQ 50604650000] freq=76 Hz, deriv=1
+#   [CAL  50604710000] flow_raw=1666, flow_cal=1666, error=894, status={OK=0,W=1,A=0}
+#   [FUZZ 50605210000] dKp=-34, dKi=-19, dKd=-9
+#   [FOPID 50605990000] Kp=383, Ki=204, Kd=76, control=3230, pwm_in=27562
+#   [FREQ 51604650000] freq=75 Hz, deriv=-1
+#   [CAL  51604710000] flow_raw=1904, flow_cal=1904, error=656, status={OK=0,W=1,A=0}
+#   [FUZZ 51605210000] dKp=-28, dKi=-15, dKd=-7
+#   [FOPID 51605990000] Kp=383, Ki=204, Kd=76, control=3105, pwm_in=26495
+#   [FREQ 52604650000] freq=76 Hz, deriv=1
+#   [CAL  52604710000] flow_raw=2108, flow_cal=2108, error=452, status={OK=0,W=1,A=0}
+#   [FUZZ 52605210000] dKp=-24, dKi=-13, dKd=-6
+#   [FOPID 52605990000] Kp=383, Ki=204, Kd=76, control=2501, pwm_in=21341
+#   [SW=10] target_freq=72, freq_meas=76, flow_cal=2108, error=452
+#   [FREQ 53604650000] freq=112 Hz, deriv=36
+#   [CAL  53604710000] flow_raw=2550, flow_cal=2550, error=1290, status={OK=0,W=1,A=0}
+#   [FUZZ 53605210000] dKp=-46, dKi=-26, dKd=-13
+#   [FOPID 53605990000] Kp=383, Ki=204, Kd=76, control=4529, pwm_in=38647
+#   [FREQ 54604650000] freq=113 Hz, deriv=1
+#   [CAL  54604710000] flow_raw=2890, flow_cal=2890, error=950, status={OK=0,W=1,A=0}
+#   [FUZZ 54605210000] dKp=-35, dKi=-19, dKd=-9
+#   [FOPID 54605990000] Kp=383, Ki=204, Kd=76, control=3721, pwm_in=31752
+#   [FREQ 55604650000] freq=114 Hz, deriv=1
+#   [CAL  55604710000] flow_raw=3162, flow_cal=3162, error=678, status={OK=0,W=1,A=0}
+#   [FUZZ 55605210000] dKp=-29, dKi=-16, dKd=-8
+#   [FOPID 55605990000] Kp=383, Ki=204, Kd=76, control=3336, pwm_in=28467
+#   [FREQ 56604650000] freq=113 Hz, deriv=-1
+#   [CAL  56604710000] flow_raw=3332, flow_cal=3332, error=508, status={OK=0,W=1,A=0}
+#   [FUZZ 56605210000] dKp=-24, dKi=-13, dKd=-6
+#   [FOPID 56605990000] Kp=383, Ki=204, Kd=76, control=2496, pwm_in=21299
+#   [SW=15] target_freq=109, freq_meas=113, flow_cal=3332, error=508
+# 
+# ================================================================
+#                     RESUMEN DE PRUEBAS                         
+# ================================================================
+#   Total tests :   8
+#   PASS        :   8
+#   FAIL        :   0
+#   WARN        :   0
+# ----------------------------------------------------------------
+#   >> RESULTADO: TODOS LOS TESTS PASARON
+# ================================================================
+# ** Note: $finish    : sim/tb_caudal_system.sv(567)
+#    Time: 56659010 ns  Iteration: 1  Instance: /tb_caudal_system
+# End time: 01:03:52 on Jun 26,2026, Elapsed time: 0:00:24
+# Errors: 0, Warnings: 2

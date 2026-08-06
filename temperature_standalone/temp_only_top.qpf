@@ -1,0 +1,11 @@
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime Project File for temp_only_top
+#
+# -------------------------------------------------------------------------- #
+
+QUARTUS_VERSION = "20.1"
+DATE = "03:50:00  JULY 26, 2026"
+
+# Revisions
+PROJECT_REVISION = "temp_only_top"

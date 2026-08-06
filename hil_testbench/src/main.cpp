@@ -17,6 +17,7 @@
 //=============================================================================
 
 #include <Arduino.h>
+#include "logger.h"
 #include "config.h"
 #include "pulse_gen.h"
 #include "fpga_comm.h"
@@ -60,6 +61,10 @@ void printMenu() {
     Serial.println("    d         - Leer pines de diagnostico");
     Serial.println("    m         - Mostrar este menu");
     Serial.println();
+    Serial.println("  SISTEMA DE ARCHIVOS Y LOGS (.TXT):");
+    Serial.println("    p         - Volcar contenido del archivo /hil_log.txt");
+    Serial.println("    c         - Eliminar/Limpiar archivo /hil_log.txt");
+    Serial.println();
     Serial.println("------------------------------------------------------");
 }
 
@@ -68,6 +73,7 @@ void printMenu() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 void runAllSuites() {
+    Logger.startLog("/hil_log.txt", true);
     Serial.println("\n*** EJECUTANDO TODAS LAS SUITES ***\n");
 
     TestSuiteResult total = {0, 0, 0, 0, 0, 0};
@@ -105,6 +111,7 @@ void runAllSuites() {
     Serial.println("            REPORTE FINAL — TODAS LAS SUITES");
     Serial.println("======================================================");
     runner.printSummary(total);
+    Logger.stopLog();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -122,32 +129,52 @@ void handleSerial() {
 
     switch (cmd) {
         case '1':
+            Logger.startLog("/hil_log.txt", true);
             runner.runSuite("1. Topes y Zona Muerta",
                             TestSuites::limitsTests, TestSuites::limitsTestCount);
+            Logger.stopLog();
             break;
         case '2':
+            Logger.startLog("/hil_log.txt", true);
             runner.runSuite("2. Linealidad del Pipeline",
                             TestSuites::linearityTests, TestSuites::linearityTestCount);
+            Logger.stopLog();
             break;
         case '3':
+            Logger.startLog("/hil_log.txt", true);
             runner.runSuite("3. Respuesta Dinamica",
                             TestSuites::dynamicsTests, TestSuites::dynamicsTestCount);
+            Logger.stopLog();
             break;
         case '4':
+            Logger.startLog("/hil_log.txt", true);
             runner.runSuite("4. Deteccion de Anomalias",
                             TestSuites::anomalyTests, TestSuites::anomalyTestCount);
+            Logger.stopLog();
             break;
         case '5':
+            Logger.startLog("/hil_log.txt", true);
             runner.runSuite("5. Robustez del Pulse Detector",
                             TestSuites::pulseDetTests, TestSuites::pulseDetTestCount);
+            Logger.stopLog();
             break;
         case '6':
+            Logger.startLog("/hil_log.txt", true);
             runner.runSuite("6. Controlador Difuso",
                             TestSuites::fuzzyTests, TestSuites::fuzzyTestCount);
+            Logger.stopLog();
             break;
         case 'a':
         case 'A':
             runAllSuites();
+            break;
+        case 'p':
+        case 'P':
+            Logger.dumpLog("/hil_log.txt");
+            break;
+        case 'c':
+        case 'C':
+            Logger.deleteLog("/hil_log.txt");
             break;
         case 'f':
         case 'F': {
@@ -195,7 +222,7 @@ void handleSerial() {
         default:
             Serial.printf(">> Comando desconocido: '%c'. Presiona 'm' para menu.\n", cmd);
             break;
-    }
+        }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -205,6 +232,9 @@ void handleSerial() {
 void setup() {
     Serial.begin(SERIAL_BAUD_RATE);
     delay(1000);  // Esperar a que el monitor serial se conecte.
+
+    // Inicializar SPIFFS para registro persistente en .txt
+    Logger.beginSPIFFS();
 
     // Inicializar módulos.
     pulseGen.begin(PIN_PULSE_OUT);
