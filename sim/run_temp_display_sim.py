@@ -38,6 +38,7 @@ def main():
         rtl_dir / "seven_seg_driver.sv",
         rtl_dir / "led_status.sv",
         rtl_dir / "uart_tx.sv",
+        rtl_dir / "uart_rx.sv",
         rtl_dir / "pwm_generator.sv",
         rtl_dir / "i2c_master.sv",
         rtl_dir / "ads1115_ctrl.sv",

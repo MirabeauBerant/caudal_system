@@ -88,6 +88,31 @@ module fopid_core #(
   end
 
   // ═══════════════════════════════════════════════════════════════════════
+  //  Anti-Windup (Integración Condicional)
+  // ═══════════════════════════════════════════════════════════════════════
+  //  Si la salida de control anterior quedó saturada en el límite del
+  //  actuador (≥100% PWM o ≤0%), se congela la entrada del integrador
+  //  fraccional cuando el error empuja en la misma dirección de saturación.
+  //  Sin esto, el integrador acumula (windup) y el lazo responde con
+  //  overshoot excesivo al desaturarse (observado en simulación).
+  logic r_sat_hi, r_sat_lo;
+  logic signed [DATA_W-1:0] w_error_int;   // Error gateado para el integrador
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      r_sat_hi <= 1'b0;
+      r_sat_lo <= 1'b0;
+    end else if (i_start) begin
+      // o_control aún conserva la salida de la muestra anterior en este punto
+      r_sat_hi <= (o_control >= 16'sd25600);  // Saturación en 100% PWM
+      r_sat_lo <= (o_control <= 16'sd0);      // Saturación en 0% PWM
+    end
+  end
+
+  assign w_error_int = ((r_sat_hi && i_error > 0) || (r_sat_lo && i_error < 0))
+                     ? 16'sd0 : i_error;
+
+  // ═══════════════════════════════════════════════════════════════════════
   //  Filtros IIR Biquad en Cascada
   // ═══════════════════════════════════════════════════════════════════════
   logic signed [DATA_W-1:0] int_out, dif_out;
@@ -99,7 +124,7 @@ module fopid_core #(
     .clk(clk),
     .rst_n(rst_n),
     .i_start(i_start),
-    .i_x(i_error),
+    .i_x(w_error_int),          // Integrador con anti-windup (entrada gateada)
     .i_coeff_b(COEFF_B_INT),
     .i_coeff_a(COEFF_A_INT),
     .o_y(int_out),
@@ -193,11 +218,14 @@ module fopid_core #(
         end
         S_SUM: begin
           automatic logic signed [15:0] total = saturate_q8_8(40'(u_p) + 40'(u_i) + 40'(u_d));
-          o_control <= total;
+          // Clamp al rango útil del actuador [0, 25600] (0..100% PWM).
+          // El control negativo o >100% no tiene efecto físico y solo
+          // contribuye al windup del integrador.
+          if (total < 16'sd0)         o_control <= 16'sd0;
+          else if (total > 16'sd25600) o_control <= 16'sd25600;
+          else                         o_control <= total;
           o_done <= 1'b1;
           r_state_sum <= S_IDLE;
-          $display("FOPID DEBUG [%0t]: error=%0d, Kp=%0d, Ki=%0d, Kd=%0d, u_p=%0d, int_out=%0d, u_i=%0d, dif_out=%0d, u_d=%0d, total=%0d", 
-                   $time, i_error, kp_eff, ki_eff, kd_eff, u_p, int_out, u_i, dif_out, u_d, total);
         end
         default: r_state_sum <= S_IDLE;
       endcase

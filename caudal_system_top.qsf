@@ -34,7 +34,7 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/led_status.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/uart_tx.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/i2c_master.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/ads1115_ctrl.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/pt100_linearizer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE calibrator_pt100/pt100_calibrator.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/kalman_temp.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/caudal_system_top.sv
 

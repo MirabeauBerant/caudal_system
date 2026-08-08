@@ -1,10 +1,6 @@
-# vsim -c -onfinish exit -pli "C:/Users/MirabeauProBook/AppData/Local/Programs/Python/Python312/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.tb_temp_display_cocotb -do "run -all; quit" 
-# Start time: 03:18:14 on Jul 26,2026
-# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
-# ** Warning: (vsim-3865) Due to PLI being present, global +acc is being enabled automatically. This will cause your simulation to run very slowly. Please use vsim -no_autoacc to disable this feature. This feature is now deprecated and will be removed from future releases.
-# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
-# ** Note: (vopt-143) Recognized 1 FSM in module "ads1115_ctrl(fast)".
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
+# vsim -c -onfinish exit -pli "C:/Users/MirabeauProBook/AppData/Local/Programs/Python/Python312/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.tb_caudal_system_cocotb -do "run -all; quit" 
+# Start time: 17:21:58 on Aug 08,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt19
 # //  Questa Intel Starter FPGA Edition-64
 # //  Version 2024.3 win64 Sep 10 2024
 # //
@@ -20,7 +16,7 @@
 # // and may not be used in any way not expressly authorized by SISW.
 # //
 # Loading sv_std.std
-# Loading work.tb_temp_display_cocotb(fast)
+# Loading work.tb_caudal_system_cocotb(fast)
 # Loading work.fopid_pkg(fast)
 # Loading work.fuzzy_pkg(fast)
 # Loading work.caudal_system_top_sv_unit(fast)
@@ -45,11 +41,12 @@
 # Loading work.pwm_generator(fast)
 # Loading work.i2c_master(fast)
 # Loading work.ads1115_ctrl(fast)
-# Loading work.pt100_linearizer(fast)
+# Loading work.pt100_calibrator(fast)
 # Loading work.kalman_temp(fast)
 # Loading work.seven_seg_driver(fast)
 # Loading work.led_status(fast)
 # Loading work.uart_tx(fast)
+# Loading work.uart_rx(fast)
 # Loading C:/Users/MirabeauProBook/AppData/Local/Programs/Python/Python312/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll
 #      -.--ns INFO     gpi                                ..mbed\gpi_embed.cpp:94   in _embed_init_python              Using Python 3.12.4 interpreter at C:\Users\MirabeauProBook\AppData\Local\Programs\Python\Python312\python.exe
 #      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
@@ -57,110 +54,115 @@
 # run -all
 #      0.00ns INFO     cocotb                             Running on ModelSim for Questa Intel Starter FPGA Edition-64 version 2024.1 2024.09
 # 
-#      0.00ns INFO     cocotb                             Seeding Python random module with 1785053900
+#      0.00ns INFO     cocotb                             Seeding Python random module with 1786227720
 # 
 #      0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from C:\Users\MirabeauProBook\AppData\Local\Programs\Python\Python312\Lib\site-packages\cocotb
 # 
-#      0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
-# 
-#      0.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\AppData\Local\Programs\Python\Python312\Lib\site-packages\cocotb\_init.py:102: DeprecationWarning: COCOTB_TESTCASE is deprecated in favor of COCOTB_TEST_FILTER
-# 
-#                                                           _setup_regression_manager()
-# 
 #      0.00ns INFO     cocotb                             Running tests
 # 
-#      0.00ns INFO     cocotb.regression                  running test_temp_display.test_01_temp_pipeline_i2c_bfm (1/1)
+#      0.00ns INFO     cocotb.regression                  running test_caudal_system.test_fopid_closed_loop (1/1)
 # 
-#                                                             Inyecta valores ADC via I2C BFM y verifica todas las etapas del pipeline.
+#                                                             Test Dinámico Lazo Cerrado: FPGA -> PWM -> Planta -> Sensor -> FPGA
 # 
-#      0.00ns INFO     cocotb.tb_temp_display_cocotb      ======================================================================
+#   3000.00ns INFO     cocotb.tb_caudal_system_cocotb     === ESCALÓN LAZO CERRADO SP=8 L/min ===
 # 
-#      0.00ns INFO     cocotb.tb_temp_display_cocotb        TEST 01: Pipeline de Temperatura con I2C Slave BFM
+#   3000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 0 | Target: 2048 | Error: 2048 | Ctrl: 0 | Kp: 1600 | Ki: 568 | Open%: 0.0
 # 
-#      0.00ns INFO     cocotb.tb_temp_display_cocotb      ======================================================================
+# 1003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 0 | Target: 2048 | Error: 2048 | Ctrl: 16686 | Kp: 1600 | Ki: 568 | Open%: 0.0
 # 
-#      0.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:355: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+# 2003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 612 | Target: 2048 | Error: 1436 | Ctrl: 14417 | Kp: 1601 | Ki: 568 | Open%: 64.0
 # 
-#                                                           cocotb.start_soon(Clock(dut.i_clk_50mhz, CLK_PERIOD_NS, units="ns").start())
+# 3003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1224 | Target: 2048 | Error: 824 | Ctrl: 10519 | Kp: 1601 | Ki: 568 | Open%: 56.0
 # 
-#      0.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:359: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+# 4003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1530 | Target: 2048 | Error: 518 | Ctrl: 8491 | Kp: 1601 | Ki: 568 | Open%: 40.0
 # 
-#                                                           await Timer(CLK_PERIOD_NS * 100, units="ns")
+# 5003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1598 | Target: 2048 | Error: 450 | Ctrl: 8160 | Kp: 1601 | Ki: 569 | Open%: 32.0
 # 
-#   2000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:361: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+# 6003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1632 | Target: 2048 | Error: 416 | Ctrl: 8065 | Kp: 1602 | Ki: 569 | Open%: 30.0
 # 
-#                                                           await Timer(CLK_PERIOD_NS * 50, units="ns")
+# 7003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1598 | Target: 2048 | Error: 450 | Ctrl: 8532 | Kp: 1602 | Ki: 569 | Open%: 30.0
 # 
-#   3000.00ns INFO     cocotb.tb_temp_display_cocotb      [SW] Display mode=1, i_sw[1:0]=0b10 (negado)
+# 8003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1632 | Target: 2048 | Error: 416 | Ctrl: 8467 | Kp: 1602 | Ki: 569 | Open%: 32.0
 # 
-#   3000.00ns INFO     cocotb.tb_temp_display_cocotb      [I2C-BFM] ADC value programado: 7130 (0x1BDA)
+# 9003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1632 | Target: 2048 | Error: 416 | Ctrl: 8661 | Kp: 1602 | Ki: 569 | Open%: 32.0
 # 
-#   3000.00ns INFO     cocotb.tb_temp_display_cocotb        Temperatura objetivo: 25.0C -> ADC counts: 7130
+# 10003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1666 | Target: 2048 | Error: 382 | Ctrl: 8569 | Kp: 1602 | Ki: 569 | Open%: 32.0
 # 
-#   3000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:399: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+# 11003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1700 | Target: 2048 | Error: 348 | Ctrl: 8443 | Kp: 1602 | Ki: 569 | Open%: 32.0
 # 
-#                                                           await Timer(total_ns, units="ns")
+# 12003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1700 | Target: 2048 | Error: 348 | Ctrl: 8576 | Kp: 1602 | Ki: 569 | Open%: 32.0
 # 
-# 603000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:476: DeprecationWarning: `logic_array.binstr` getter is deprecated. Use `str(logic_array)` instead.
+# 13003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1700 | Target: 2048 | Error: 348 | Ctrl: 8718 | Kp: 1602 | Ki: 569 | Open%: 32.0
 # 
-#                                                           raw_val_str = dut.o_obs_adc_raw.value.binstr
+# 14003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1734 | Target: 2048 | Error: 314 | Ctrl: 8570 | Kp: 1602 | Ki: 569 | Open%: 34.0
 # 
-# 603000.00ns INFO     cocotb.tb_temp_display_cocotb      ADC Raw binstr: 1111111111111111
+# 15003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1734 | Target: 2048 | Error: 314 | Ctrl: 8681 | Kp: 1602 | Ki: 569 | Open%: 32.0
 # 
-# 603000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:478: DeprecationWarning: `logic_array.signed_integer` getter is deprecated. Use `logic_array.to_signed()` instead.
+# 16003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1734 | Target: 2048 | Error: 314 | Ctrl: 8795 | Kp: 1602 | Ki: 569 | Open%: 32.0
 # 
-#                                                           adc_raw_obs = int(dut.o_obs_adc_raw.value.signed_integer)
+# 17003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1734 | Target: 2048 | Error: 314 | Ctrl: 8916 | Kp: 1602 | Ki: 569 | Open%: 34.0
 # 
-# 603000.00ns ERROR    cocotb.tb_temp_display_cocotb        [FAIL] ADC Raw capturado: ADC=-1 (esperado ~7130, D=7131)
+# 18003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1768 | Target: 2048 | Error: 280 | Ctrl: 8745 | Kp: 1602 | Ki: 569 | Open%: 34.0
 # 
-# FOPID DEBUG [1003800000]: error=-102, Kp=98298, Ki=52434, Kd=19661, u_p=-153, int_out=-107, u_i=-86, dif_out=-99, u_d=-30, total=-269
-# 1403000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:491: DeprecationWarning: `logic_array.signed_integer` getter is deprecated. Use `logic_array.to_signed()` instead.
+# 19003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1768 | Target: 2048 | Error: 280 | Ctrl: 8832 | Kp: 1602 | Ki: 569 | Open%: 34.0
 # 
-#                                                            temp_kal_q88 = int(dut.o_obs_temp_kalman.value.signed_integer)
+# 20003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1768 | Target: 2048 | Error: 280 | Ctrl: 8924 | Kp: 1602 | Ki: 569 | Open%: 34.0
 # 
-# 1403000.00ns ERROR    cocotb.tb_temp_display_cocotb        [FAIL] Kalman convergido a 25C: T_kalman=0.09C (esperado ~25.0C)
+# 21003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1768 | Target: 2048 | Error: 280 | Ctrl: 9020 | Kp: 1603 | Ki: 569 | Open%: 34.0
 # 
-# 1403000.00ns WARNING  py.warnings                        C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py:407: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+# 22003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1802 | Target: 2048 | Error: 246 | Ctrl: 8825 | Kp: 1603 | Ki: 569 | Open%: 34.0
 # 
-#                                                            await Timer(total_ns, units="ns")
+# 23003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1802 | Target: 2048 | Error: 246 | Ctrl: 8889 | Kp: 1603 | Ki: 569 | Open%: 34.0
 # 
-# 1422200.00ns ERROR    cocotb.tb_temp_display_cocotb        [FAIL] Display muestra temperatura: Display=0.09C (esperado ~25.0C)
+# 24003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1802 | Target: 2048 | Error: 246 | Ctrl: 8956 | Kp: 1603 | Ki: 569 | Open%: 34.0
 # 
-# 1422200.00ns INFO     cocotb.tb_temp_display_cocotb      ======================================================================
+# 25003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1802 | Target: 2048 | Error: 246 | Ctrl: 9027 | Kp: 1603 | Ki: 569 | Open%: 34.0
 # 
-# 1422200.00ns INFO     cocotb.tb_temp_display_cocotb        RESUMEN: 0/3 pruebas pasaron (3 fallaron)
+# 26003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1802 | Target: 2048 | Error: 246 | Ctrl: 9101 | Kp: 1603 | Ki: 569 | Open%: 34.0
 # 
-# 1422200.00ns INFO     cocotb.tb_temp_display_cocotb      ======================================================================
+# 26003000.00ns INFO     cocotb.SCOREBOARD                  [PASS] Lazo estable en 26.0 ms simulados.
 # 
-# 1422200.00ns WARNING  ..fm.test_01_temp_pipeline_i2c_bfm Test 01 falló
+# 26003000.00ns INFO     cocotb.tb_caudal_system_cocotb     Duty final: 34.0% | Freq Planta: 52.8 Hz
 # 
-#                                                          Traceback (most recent call last):
+# 26003000.00ns INFO     cocotb.tb_caudal_system_cocotb     === ESCALÓN LAZO CERRADO SP=4 ===
 # 
-#                                                            File "C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py", line 513, in test_01_temp_pipeline_i2c_bfm
+# 26003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1802 | Target: 1024 | Error: 778 | Ctrl: 9101 | Kp: 1603 | Ki: 569 | Open%: 34.0
 # 
-#                                                              assert sb.summary(), "Test 01 falló"
+# 27003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1802 | Target: 1024 | Error: 778 | Ctrl: 374 | Kp: 1603 | Ki: 569 | Open%: 34.0
 # 
-#                                                                     ^^^^^^^^^^^^
+# 28003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1530 | Target: 1024 | Error: 506 | Ctrl: 1683 | Kp: 1602 | Ki: 569 | Open%: 0.0
 # 
-#                                                          AssertionError: Test 01 falló
+# 29003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1224 | Target: 1024 | Error: 200 | Ctrl: 3683 | Kp: 1602 | Ki: 569 | Open%: 6.0
 # 
-# 1422200.00ns WARNING  cocotb.regression                  test_temp_display.test_01_temp_pipeline_i2c_bfm failed
+# 30003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1054 | Target: 1024 | Error: 30 | Ctrl: 4893 | Kp: 1602 | Ki: 569 | Open%: 14.0
 # 
-# 1422200.00ns INFO     cocotb.regression                  *********************************************************************************************************
+# 31003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1020 | Target: 1024 | Error: 4 | Ctrl: 5131 | Kp: 1602 | Ki: 569 | Open%: 18.0
 # 
-#                                                          ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 32003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1020 | Target: 1024 | Error: 4 | Ctrl: 5104 | Kp: 1602 | Ki: 569 | Open%: 20.0
 # 
-#                                                          *********************************************************************************************************
+# 33003000.00ns INFO     cocotb.SCOREBOARD                  Scoreboard Check -> Flow: 1054 | Target: 1024 | Error: 30 | Ctrl: 4775 | Kp: 1602 | Ki: 569 | Open%: 18.0
 # 
-#                                                          ** test_temp_display.test_01_temp_pipeline_i2c_bfm   FAIL     1422200.00          54.82      25944.62  **
+# 33003000.00ns INFO     cocotb.SCOREBOARD                  [PASS] Lazo estable en 7.0 ms simulados.
 # 
-#                                                          *********************************************************************************************************
+# 33003000.00ns INFO     cocotb.tb_caudal_system_cocotb     Test de Control Lazo Cerrado FINALIZADO.
 # 
-#                                                          ** TESTS=1 PASS=0 FAIL=1 SKIP=0                               1422200.00          54.83      25937.07  **
+# 33003000.00ns INFO     cocotb.regression                  test_caudal_system.test_fopid_closed_loop passed
 # 
-#                                                          *********************************************************************************************************
+# 33003000.00ns INFO     cocotb.regression                  ***************************************************************************************************
 # 
-# ** Note: $finish    : C://Users//MirabeauProBook//Documents//Quartus//SystemVerilog//caudal_system_mirabeau//rtl//fopid_core.sv(199)
-#    Time: 1422200 ns  Iteration: 0  Instance: /tb_temp_display_cocotb
-# End time: 03:19:15 on Jul 26,2026, Elapsed time: 0:01:01
-# Errors: 0, Warnings: 2
+#                                                           ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 
+#                                                           ***************************************************************************************************
+# 
+#                                                           ** test_caudal_system.test_fopid_closed_loop   PASS    33003000.00        1436.10      22981.00  **
+# 
+#                                                           ***************************************************************************************************
+# 
+#                                                           ** TESTS=1 PASS=1 FAIL=0 SKIP=0                        33003000.00        1436.10      22980.95  **
+# 
+#                                                           ***************************************************************************************************
+# 
+# ** Note: $finish
+#    Time: 33003 us  Iteration: 0  Instance: /tb_caudal_system_cocotb
+# End time: 17:45:57 on Aug 08,2026, Elapsed time: 0:23:59
+# Errors: 0, Warnings: 0

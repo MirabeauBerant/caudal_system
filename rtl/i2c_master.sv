@@ -89,7 +89,8 @@ module i2c_master #(
     ST_STOP_A     = 5'd18,  // STOP: SDA baja con SCL bajo
     ST_STOP_B     = 5'd19,  // STOP: SCL sube con SDA bajo
     ST_STOP_C     = 5'd20,  // STOP: SDA sube con SCL alto
-    ST_DONE       = 5'd21
+    ST_DONE       = 5'd21,
+    ST_WAIT_NEXT  = 5'd22
   } i2c_st_t;
 
   i2c_st_t r_st;
@@ -345,7 +346,28 @@ module i2c_master #(
             o_byte_valid <= 1'b1;
           end
           o_busy <= 1'b0;
-          r_st   <= ST_IDLE;
+          if (r_stop_pend) begin
+            r_st <= ST_IDLE;
+          end else begin
+            r_st <= ST_WAIT_NEXT;
+          end
+        end
+
+        ST_WAIT_NEXT: begin
+          // Hold SCL low between bytes of the same transaction
+          r_scl_drv <= 1'b0;
+          if (i_valid) begin
+            o_busy      <= 1'b1;
+            r_shift     <= i_data;
+            r_stop_pend <= i_stop;
+            r_rw_latch  <= i_rw;
+            r_bit_idx   <= 3'd7;
+            r_st        <= i_start ? ST_START_A
+                                   : (i_rw ? ST_RD_PREP : ST_WR_DATA);
+          end else if (!o_busy && r_scl_drv == 1'b1) begin
+             // If we somehow got here and SCL is high, it's IDLE.
+             r_st <= ST_IDLE;
+          end
         end
 
         default: r_st <= ST_IDLE;

@@ -161,17 +161,21 @@ module caudal_system_top #(
 
   // w_sw_pos[3:2] : Setpoint de caudal (0, 4, 8, 12 L/min)
   // w_sw_pos[1:0] : Mux de visualización en display 7-segmentos
+  logic [15:0] r_cloud_setpoint;
+  logic        r_cloud_setpoint_valid;
+  logic signed [15:0] r_cal_gain;
+  logic signed [15:0] r_cal_offset;
   logic [15:0] w_setpoint;
   assign w_setpoint = r_cloud_setpoint_valid ? r_cloud_setpoint : {4'b0, w_sw_pos[3:2], 2'b0, 8'b0}; // Nube tiene prioridad sobre los switches
 
   logic [15:0] w_display_val;
   always_comb begin
     case (w_sw_pos[1:0])
-      2'b00: w_display_val = w_flow_cal;              // SW2=OFF, SW1=OFF : Caudal Calibrado (L/min)
-      2'b01: w_display_val = 16'(w_temp_kalman);      // SW2=OFF, SW1=ON  : Temperatura Kalman (°C)
+      2'b00: w_display_val = 16'(w_temp_kalman);      // SW2=OFF, SW1=OFF : Temperatura Kalman (°C) [DEFAULT POR DEFECTO]
+      2'b01: w_display_val = w_flow_cal;              // SW2=OFF, SW1=ON  : Caudal Calibrado (L/min)
       2'b10: w_display_val = 16'(w_temp_linear);      // SW2=ON,  SW1=OFF : Temperatura Lineal Directa (°C)
       2'b11: w_display_val = w_adc_raw;               // SW2=ON,  SW1=ON  : Cuentas RAW ADC del ADS1115
-      default: w_display_val = w_flow_cal;
+      default: w_display_val = 16'(w_temp_kalman);
     endcase
   end
 
@@ -320,11 +324,15 @@ module caudal_system_top #(
   end
 
   // ── 6c. PWM Generator: control de la bomba DC ──
+  // Periodos PWM derivados de CLK_FREQ para que el duty ratio (0..100%) y el
+  // escalado en simulacion acelerada coincidan con el hardware real.
+  localparam int PWM_FREQ_HZ   = 1000;                 // 1 kHz para bomba DC
+  localparam int PWM_MAX_DUTY  = int'(CLK_FREQ / PWM_FREQ_HZ);  // Ticks de 100% duty
   pwm_generator #(
     .CLK_FREQ     (CLK_FREQ),
-    .PWM_FREQ     (1000),              // 1 kHz para bomba DC
-    .MIN_DUTY     (0),                 // 0% PWM
-    .MAX_DUTY     (50000)              // 100% PWM (50MHz / 1000Hz)
+    .PWM_FREQ     (PWM_FREQ_HZ),
+    .MIN_DUTY     (0),                          // 0% PWM
+    .MAX_DUTY     (PWM_MAX_DUTY)                // 100% PWM (CLK_FREQ / PWM_FREQ ticks)
   ) u_pwm_gen (
     .clk          (i_clk_50mhz),
     .rst_n        (i_rst_n),
@@ -377,20 +385,19 @@ module caudal_system_top #(
     .i_i2c_byte_valid (w_i2c_byte_valid)
   );
 
-  // ── 6f. Linealización PT100: código ADC → temperatura Q8.8 ──
-  pt100_linearizer #(
-    .OFFSET_COUNTS (32'sd5333),   // 1.00V = 0°C (Offset para rango -20°C a +80°C)
-    .SCALE_NUM     (983),        // Escala 100°C Span sobre 5V (0.96 en Q8.8 * 1024 = 983)
-    .SCALE_SHIFT   (10),
-    .T_MIN_Q88     (-16'sd5120),  // Límite mínimo: -20.00 °C (-20 × 256)
-    .T_MAX_Q88     (16'sd20480)   // Límite máximo: +80.00 °C (+80 × 256)
-  ) u_pt100_lin (
-    .i_clk      (i_clk_50mhz),
-    .i_rst_n    (i_rst_n),
-    .i_adc_raw  (w_adc_raw),
-    .i_valid    (w_adc_valid),
-    .o_temp_q88 (w_temp_linear),
-    .o_valid    (w_temp_lin_valid)
+  // ── 6f. Calibración Dinámica PT100: código ADC → temperatura Q8.8 ──
+  pt100_calibrator #(
+    .WIDTH (16),
+    .ALPHA_SHIFT (4)
+  ) u_pt100_calib (
+    .clk        (i_clk_50mhz),
+    .rst_n      (i_rst_n),
+    .valid_in   (w_adc_valid),
+    .adc_raw_in (w_adc_raw),
+    .cal_offset (r_cal_offset),
+    .cal_gain   (r_cal_gain),
+    .temp_out   (w_temp_linear),
+    .valid_out  (w_temp_lin_valid)
   );
 
   // ── 6g. Filtro de Kalman: estimación óptima de temperatura ──
@@ -517,6 +524,25 @@ module caudal_system_top #(
     return crc;
   endfunction
 
+  // CRC-8/MAXIM sobre el paquete de setpoint de nube: {0xCC, MSB, LSB}
+  function automatic logic [7:0] crc8_setpoint(input logic [23:0] pkt);
+    logic [7:0] crc;
+    crc = 8'h00;
+    crc = crc8_maxim(pkt[23:16], crc);
+    crc = crc8_maxim(pkt[15:8], crc);
+    crc = crc8_maxim(pkt[7:0], crc);
+    return crc;
+  endfunction
+
+  // CRC-8/MAXIM sobre el paquete de calibración PT100: {0x55, 0xAA, G_LSB, G_MSB, O_LSB, O_MSB}
+  function automatic logic [7:0] crc8_calib(input logic [47:0] pkt);
+    logic [7:0] crc;
+    crc = 8'h00;
+    for (int b = 5; b >= 0; b--)
+      crc = crc8_maxim(pkt[b*8 +: 8], crc);
+    return crc;
+  endfunction
+
   always_ff @(posedge i_clk_50mhz or negedge i_rst_n) begin
     if (!i_rst_n) begin
       r_uart_st    <= U_IDLE;
@@ -613,36 +639,95 @@ module caudal_system_top #(
     .o_valid (w_rx_valid)
   );
 
-  logic [1:0] r_rx_state;
-  logic [15:0] r_cloud_setpoint;
-  logic       r_cloud_setpoint_valid;
-  logic [7:0] r_rx_buf [2:0];
+  logic [3:0] r_rx_state;
+  logic [7:0] r_rx_buf [7:0];
+
+  // ── Watchdog de enlace Nube→FPGA ──
+  // Si el ESP32 no refresca el setpoint de nube en CLOUD_LINK_TIMEOUT ticks de 1 Hz,
+  // se invalida el setpoint de nube y el control vuelve a los switches (fail-safe).
+  // Evita que una pérdida de enlace WiFi/HTTP deje el setpoint fijo indefinidamente.
+  localparam int CLOUD_LINK_TIMEOUT = 30;   // ~30 s sin refresco → volver a switches
+  logic [7:0] r_cloud_link_cnt;
+
+  always_ff @(posedge i_clk_50mhz or negedge i_rst_n) begin
+    if (!i_rst_n) begin
+      r_cloud_setpoint_valid <= 1'b0;
+      r_cloud_link_cnt       <= '0;
+    end else begin
+      if (w_rx_valid && r_rx_state == 4'd3 && w_rx_data == crc8_setpoint({8'hCC, r_rx_buf[1], r_rx_buf[2]})) begin
+        // Setpoint de nube válido recibido → activar y refrescar watchdog
+        r_cloud_setpoint_valid <= 1'b1;
+        r_cloud_link_cnt       <= '0;
+      end else if (r_cloud_setpoint_valid && w_tick_1hz) begin
+        // Enlace activo: contar ticks; si se agota el tiempo, degradar a switches
+        if (r_cloud_link_cnt >= CLOUD_LINK_TIMEOUT[7:0] - 8'd1) begin
+          r_cloud_setpoint_valid <= 1'b0;
+          r_cloud_link_cnt       <= '0;
+        end else begin
+          r_cloud_link_cnt <= r_cloud_link_cnt + 1'b1;
+        end
+      end
+    end
+  end
 
   always_ff @(posedge i_clk_50mhz or negedge i_rst_n) begin
     if (!i_rst_n) begin
       r_rx_state <= 0;
       r_cloud_setpoint <= 0;
-      r_cloud_setpoint_valid <= 0;
+
+      // Valores por defecto seguros post-calibración (Pendiente=0.0107, Intercept=70)
+      r_cal_gain   <= 16'd44;     // Ganancia Q4.12
+      r_cal_offset <= 16'd17920;  // Offset Q8.8 (70 * 256)
     end else begin
       if (w_rx_valid) begin
         case (r_rx_state)
           0: begin
-            if (w_rx_data == 8'hCC) r_rx_state <= 1;
+            if (w_rx_data == 8'hCC) r_rx_state <= 1; // Header Setpoint
+            else if (w_rx_data == 8'h55) begin
+                r_rx_buf[0] <= w_rx_data;
+                r_rx_state <= 10; // Header Calibración HIL
+            end
           end
-          1: begin
-            r_rx_buf[0] <= w_rx_data;
-            r_rx_state <= 2;
-          end
-          2: begin
-            r_rx_buf[1] <= w_rx_data;
-            r_rx_state <= 3;
-          end
+          // --- RUTINA SETPOINT (NUBE) ---
+          1: begin r_rx_buf[1] <= w_rx_data; r_rx_state <= 2; end
+          2: begin r_rx_buf[2] <= w_rx_data; r_rx_state <= 3; end
           3: begin
-            r_rx_buf[2] <= w_rx_data; // CRC (lo ignoramos por simplicidad en RTL)
-            r_cloud_setpoint <= {r_rx_buf[0], r_rx_buf[1]};
-            r_cloud_setpoint_valid <= 1;
+            // Validar CRC-8/MAXIM sobre {0xCC, D1, D0} antes de aplicar el setpoint.
+            // Evita que una trama corrupta (ruido, interrupción) altere el control.
+            if (w_rx_data == crc8_setpoint({8'hCC, r_rx_buf[1], r_rx_buf[2]})) begin
+              r_cloud_setpoint        <= {r_rx_buf[1], r_rx_buf[2]};
+            end
+            // Si el CRC no coincide, se descarta la trama (se mantiene el setpoint previo).
+            // r_cloud_setpoint_valid lo gestiona el watchdog de enlace (único driver).
             r_rx_state <= 0;
           end
+          
+          // --- RUTINA CALIBRACIÓN PT100 (ESP32 HIL) ---
+          10: begin 
+            if (w_rx_data == 8'hAA) begin
+                r_rx_buf[1] <= w_rx_data;
+                r_rx_state <= 11;
+            end else r_rx_state <= 0;
+          end
+          11: begin r_rx_buf[2] <= w_rx_data; r_rx_state <= 12; end // Gain LSB
+          12: begin r_rx_buf[3] <= w_rx_data; r_rx_state <= 13; end // Gain MSB
+          13: begin r_rx_buf[4] <= w_rx_data; r_rx_state <= 14; end // Offset LSB
+          14: begin r_rx_buf[5] <= w_rx_data; r_rx_state <= 15; end // Offset MSB
+          15: begin r_rx_buf[6] <= w_rx_data; r_rx_state <= 16; end // CRC
+          16: begin 
+            r_rx_buf[7] <= w_rx_data; // Padding
+            // Validar CRC-8/MAXIM sobre {0x55, 0xAA, G_LSB, G_MSB, O_LSB, O_MSB}
+            // antes de aplicar los coeficientes de calibración PT100. Una trama
+            // corrupta no debe alterar la corrección metrológica activa.
+            if (r_rx_buf[6] == crc8_calib({8'h55, 8'hAA, r_rx_buf[2], r_rx_buf[3], r_rx_buf[4], r_rx_buf[5]})) begin
+              // Reconstrucción Little Endian (ESP32)
+              r_cal_gain   <= {r_rx_buf[3], r_rx_buf[2]};
+              r_cal_offset <= {r_rx_buf[5], r_rx_buf[4]};
+            end
+            // Si el CRC no coincide, se descartan los coeficientes (se mantienen los activos).
+            r_rx_state <= 0;
+          end
+          default: r_rx_state <= 0;
         endcase
       end
     end

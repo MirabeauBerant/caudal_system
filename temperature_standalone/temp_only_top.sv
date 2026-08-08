@@ -104,11 +104,11 @@ module temp_only_top #(
   );
 
   pt100_linearizer #(
-    .OFFSET_COUNTS (32'sd5333),   // 1.00V = 0°C (Offset para rango -20°C a +80°C)
-    .SCALE_NUM     (983),        // Escala 100°C Span sobre 5V (0.96 en Q8.8 * 1024 = 983)
+    .OFFSET_COUNTS (32'sd4267),   // Offset estandarizado 0.80V
+    .SCALE_NUM     (1928),        // Escala corregida
     .SCALE_SHIFT   (10),
-    .T_MIN_Q88     (-16'sd5120),  // Límite mínimo: -20.00 °C (-20 * 256)
-    .T_MAX_Q88     (16'sd20480)   // Límite máximo: +80.00 °C (+80 * 256)
+    .T_MIN_Q88     (-16'sd2560),  // Límite mínimo: -10.00 °C (-10 * 256)
+    .T_MAX_Q88     (16'sd23040)   // Límite máximo: +90.00 °C (+90 * 256)
   ) u_pt100_lin (
     .i_clk      (i_clk_50mhz),
     .i_rst_n    (i_rst_n),

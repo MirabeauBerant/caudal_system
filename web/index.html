@@ -3,240 +3,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dashboard IoT en tiempo real para caudalímetro inteligente con autocalibración difusa embebida en FPGA. Monitoreo de caudal, temperatura, viscosidad y Reynolds.">
-    <meta name="theme-color" content="#070913">
-    <title>Caudalímetro Inteligente IoT — Dashboard Firebase</title>
+    <title>Caudalímetro Inteligente</title>
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js + Zoom -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
+
+    <!-- Iconos (Feather) -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Estilos -->
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+    <link rel="icon" href="https://api.iconify.design/lucide:cpu.svg?color=%230ea5e9" type="image/svg+xml">
 </head>
 <body>
-    <div class="background-glow"></div>
-    <noscript>
-        <div style="background:#ef4444;color:#fff;padding:1rem;text-align:center;font-family:sans-serif;">
-            Este dashboard requiere JavaScript habilitado para funcionar.
-        </div>
-    </noscript>
-
-    <div class="dashboard-container">
-        <!-- ═══ Encabezado ═══ -->
-        <header class="main-header">
-            <div class="logo-area">
-                <span class="logo-icon">💧</span>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i data-feather="cpu" class="logo-icon"></i>
                 <div>
-                    <h1>Caudalímetro Inteligente</h1>
-                    <p class="subtitle">Edge-AI · Lógica Difusa · Firebase Real-Time</p>
+                    <h1>Caudalímetro</h1>
+                    <span class="sub-logo">Inteligente</span>
                 </div>
             </div>
-            <div class="status-badge" id="system-status">
-                <span class="pulse-dot"></span>
-                <span id="status-text">Conectando a Firebase...</span>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="view-mission">
+                    <i data-feather="activity"></i> Mission Control
+                </a>
+                <a href="#" class="nav-item" data-target="view-analytics">
+                    <i data-feather="bar-chart-2"></i> Analytics & Trends
+                </a>
+                <a href="#" class="nav-item" data-target="view-control">
+                    <i data-feather="sliders"></i> Control & Tuning
+                </a>
+                <a href="#" class="nav-item" data-target="view-alarms">
+                    <i data-feather="bell"></i> Alarms & Logs
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="connection-status">
+                    <div class="pulse-dot" id="sidebar-pulse"></div>
+                    <span id="sidebar-status-text">IoT Link Active</span>
+                </div>
             </div>
-        </header>
+        </aside>
 
-        <!-- ═══ Dashboard Grid ═══ -->
-        <main class="dashboard-grid">
-
-            <!-- ── Columna Izquierda: KPIs Primarios & Control ── -->
-            <section class="kpi-section">
-
-                <!-- Control: Setpoint Fuzzy-FOPID -->
-                <div class="card glass control-card" id="card-control">
-                    <div class="card-header">
-                        <h3>Control Fuzzy-FOPID (Setpoint)</h3>
-                        <span class="card-unit">L/min</span>
+        <!-- MAIN AREA -->
+        <div class="main-wrapper">
+            <!-- CINTILLO / HEADER -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h2 class="view-title" id="current-view-title">Mission Control</h2>
+                </div>
+                
+                <div class="topbar-kpis">
+                    <div class="top-kpi">
+                        <span class="kpi-label">CAUDAL ACTUAL</span>
+                        <span class="kpi-val" id="top-val-flow">0.0 L/min</span>
                     </div>
-                    <div class="card-body control-body">
-                        <div class="setpoint-display-wrapper">
-                            <span id="setpoint-display-value" class="setpoint-display">15.0</span>
+                    <div class="top-kpi">
+                        <span class="kpi-label">TEMP</span>
+                        <span class="kpi-val" id="top-val-temp">0.0 °C</span>
+                    </div>
+                    <div class="top-kpi highlight">
+                        <span class="kpi-label">MODO</span>
+                        <span class="kpi-val" id="top-val-mode">SMART</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="system-clock" id="system-clock">00:00:00</div>
+                    <button class="btn-estop-small" id="btn-estop">
+                        <i data-feather="alert-octagon"></i> E-STOP
+                    </button>
+                </div>
+            </header>
+
+            <!-- VIEWS CONTAINER -->
+            <main class="view-container">
+                
+                <!-- 1. MISSION CONTROL -->
+                <div class="view active" id="view-mission">
+                    <div class="grid-mission">
+                        <div class="card glass span-2">
+                            <div class="card-header">
+                                <h3><i data-feather="trending-up"></i> Datastream en Tiempo Real</h3>
+                                <button class="btn-filter reset-zoom-btn" id="btn-reset-flow-zoom" title="Reset Zoom"><i data-feather="zoom-in"></i></button>
+                            </div>
+                            <div class="card-body chart-body" style="height: 350px;">
+                                <canvas id="flowChart"></canvas>
+                            </div>
                         </div>
-                        <div class="setpoint-inputs">
-                            <input type="range" id="setpoint-range" class="styled-range" min="0.0" max="30.0" step="0.1" value="15.0">
-                            <input type="number" id="setpoint-input" class="styled-number" min="0.0" max="30.0" step="0.1" value="15.0" aria-label="Setpoint">
-                        </div>
-                        <button id="btn-sync-setpoint" class="btn-primary">
-                            <span id="sync-text">Enviar a Planta</span>
-                            <div id="sync-spinner" class="spinner hidden"></div>
-                        </button>
                         
-                        <div class="mode-selector-title">Modo de Operación</div>
-                        <div class="mode-buttons">
-                            <button id="btn-mode-min" class="btn-mode">Mínimo</button>
-                            <button id="btn-mode-smart" class="btn-mode active">Inteligente</button>
-                            <button id="btn-mode-max" class="btn-mode">Máximo</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card: Caudal Calibrado -->
-                <div class="card glass flow-card" id="card-flow">
-                    <div class="card-header">
-                        <h3>Caudal Calibrado</h3>
-                        <span class="card-unit">L/min</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="progress-ring-container">
-                            <svg class="progress-ring" width="140" height="140">
-                                <defs>
-                                    <linearGradient id="cyan-blue-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#38bdf8" />
-                                        <stop offset="100%" stop-color="#0284c7" />
-                                    </linearGradient>
-                                </defs>
-                                <circle class="progress-ring-bg" cx="70" cy="70" r="62" />
-                                <circle id="flow-progress" class="progress-ring-value" cx="70" cy="70" r="62" />
-                            </svg>
-                            <div class="metric-value-absolute">
-                                <span class="gauge-value" id="val-flow">—</span>
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3><i data-feather="thermometer"></i> Temperatura del Fluido</h3><button class="btn-filter reset-zoom-btn" id="btn-reset-temp-zoom" title="Reset Zoom"><i data-feather="zoom-in"></i></button>
+                            </div>
+                            <div class="card-body chart-body" style="height: 350px;">
+                                <canvas id="tempChart"></canvas>
                             </div>
                         </div>
-                        <div class="flow-pipe-animation">
-                            <div class="water-flow" id="water-flow-animation"></div>
+
+                        <!-- Derivados -->
+                        <div class="card glass span-3">
+                            <div class="card-header">
+                                <h3><i data-feather="git-merge"></i> Parámetros Fluidodinámicos Derivados</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="derivatives-grid">
+                                    <div class="deriv-item"><span class="deriv-label">Régimen</span><span class="deriv-value badge" id="val-regime">--</span></div>
+                                    <div class="deriv-item"><span class="deriv-label">Reynolds (Re)</span><span class="deriv-value" id="val-reynolds">--</span></div>
+                                    <div class="deriv-item"><span class="deriv-label">Velocidad</span><span class="deriv-value" id="val-velocity">-- m/s</span></div>
+                                    <div class="deriv-item"><span class="deriv-label">Factor (f)</span><span class="deriv-value" id="val-friction">--</span></div>
+                                    <div class="deriv-item"><span class="deriv-label">Caída Pres.</span><span class="deriv-value" id="val-pressdrop">-- Pa/m</span></div>
+                                    <div class="deriv-item"><span class="deriv-label">Densidad</span><span class="deriv-value" id="val-density">-- kg/m³</span></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="kpi-row-2">
-                    <!-- Card: Temperatura -->
-                    <div class="card glass temp-card" id="card-temp">
+                <!-- 2. ANALYTICS & TRENDS -->
+                <div class="view" id="view-analytics">
+                    <div class="grid-analytics">
+                        <div class="card glass kpi-card">
+                            <i data-feather="droplet" class="kpi-icon"></i>
+                            <div class="kpi-data">
+                                <span class="kpi-title">Volumen Total Procesado</span>
+                                <span class="kpi-value" id="val-vol-m3">0.000 <small>m³</small></span>
+                                <span class="kpi-sub" id="val-vol">0 L</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card glass kpi-card">
+                            <i data-feather="calendar" class="kpi-icon"></i>
+                            <div class="kpi-data">
+                                <span class="kpi-title">Proyección de Gasto Diario</span>
+                                <span class="kpi-value" id="val-daily-proj">0.0 <small>m³/d</small></span>
+                            </div>
+                        </div>
+
+                        <div class="card glass span-2" style="height: 400px;">
+                            <div class="card-header">
+                                <h3><i data-feather="bar-chart-2"></i> Histórico de Volumen (Sesión)</h3>
+                                <button class="btn-filter reset-zoom-btn" id="btn-reset-analytics-zoom" title="Reset Zoom"><i data-feather="zoom-in"></i></button>
+                            </div>
+                            <div class="card-body chart-body">
+                                <canvas id="analyticsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. CONTROL & TUNING -->
+                <div class="view" id="view-control">
+                    <div class="grid-control">
+                        <!-- Control PID Panel -->
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3><i data-feather="sliders"></i> Consigna de Control (Setpoint)</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="setpoint-dial">
+                                    <span id="setpoint-display-value">0.00</span>
+                                    <span class="unit">L/min</span>
+                                </div>
+                                <input type="range" id="setpoint-range" min="0" max="15" step="0.05" value="0">
+                                <div class="setpoint-controls">
+                                    <input type="number" id="setpoint-input" step="0.05" min="0" max="15" placeholder="Preciso">
+                                    <button class="btn-sync" id="btn-sync-setpoint">SYNC</button>
+                                </div>
+                                
+                                <div class="control-modes mt-4">
+                                    <h4>Modo Operativo</h4>
+                                    <div style="display: flex; gap: 0.5rem; margin-top:0.5rem;">
+                                        <button class="btn-mode active" id="btn-mode-smart">Automático (FPGA)</button>
+                                        <button class="btn-mode" id="btn-mode-min">Cierre Forzado</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FPGA Telemetry -->
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3><i data-feather="cpu"></i> Dinámica de Control Interno</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="fuzzy-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                    <div class="fuzzy-metric"><span class="fuzzy-label">Salida PWM (Válvula)</span><span class="fuzzy-val" id="val-pwm">0 %</span></div>
+                                    <div class="fuzzy-metric"><span class="fuzzy-label">∆Kp (Autotuning)</span><span class="fuzzy-val" id="val-gain">0.00</span></div>
+                                    <div class="fuzzy-metric"><span class="fuzzy-label">Kp Efectivo</span><span class="fuzzy-val" id="val-kp">0.000</span></div>
+                                    <div class="fuzzy-metric"><span class="fuzzy-label">Ki Efectivo</span><span class="fuzzy-val" id="val-ki">0.000</span></div>
+                                </div>
+                                <div class="valve-status mt-4">
+                                    <h4>Válvula Proporcional</h4>
+                                    <div style="font-size: 2rem; color: var(--neon-cyan); margin-top: 0.5rem;">
+                                        <i data-feather="minimize-2"></i> Activa
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. ALARMS & LOGS -->
+                <div class="view" id="view-alarms">
+                    <div class="card glass h-100">
                         <div class="card-header">
-                            <h3>Temperatura</h3>
-                            <span class="card-unit">°C</span>
+                            <h3><i data-feather="bell"></i> Registro de Eventos del Sistema</h3>
+                            <span class="badge" style="background: rgba(255,255,255,0.1);" id="log-count">0 Eventos</span>
                         </div>
-                        <div class="card-body">
-                            <div class="kpi-large">
-                                <span class="value" id="val-temp">—</span>
-                            </div>
-                            <div class="thermometer-bar">
-                                <div class="thermometer-fill" id="temp-bar-fill"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card: Fuzzy Variables -->
-                    <div class="card glass fuzzy-card" id="card-fuzzy">
-                        <div class="card-header">
-                            <h3>Control PID</h3>
-                        </div>
-                        <div class="card-body fuzzy-body">
-                            <div class="fuzzy-item">
-                                <span class="fuzzy-lbl">PWM</span>
-                                <span class="fuzzy-val highlight-pwm"><span id="val-pwm">0</span>%</span>
-                            </div>
-                            <div class="fuzzy-item">
-                                <span class="fuzzy-lbl">ΔKₚ</span>
-                                <span class="fuzzy-val highlight-gain" id="val-gain">0.00</span>
-                            </div>
-                            <div class="fuzzy-item">
-                                <span class="fuzzy-lbl">Kₚ</span>
-                                <span class="fuzzy-val" id="val-kp">0.00</span>
-                            </div>
-                            <div class="fuzzy-item">
-                                <span class="fuzzy-lbl">Kᵢ</span>
-                                <span class="fuzzy-val" id="val-ki">0.00</span>
-                            </div>
+                        <div class="card-body" id="system-logs-container" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <!-- Inserted by JS -->
                         </div>
                     </div>
                 </div>
 
-                <!-- Card: Volumen & Válvula -->
-                <div class="kpi-row-2">
-                    <div class="card glass vol-card" id="card-vol">
-                        <div class="card-header">
-                            <h3>Volumen</h3>
-                            <span class="card-unit">L</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="kpi-large">
-                                <span class="value odometer" id="val-vol">—</span>
-                            </div>
-                            <p class="vol-m3" id="val-vol-m3">— m³</p>
-                        </div>
-                    </div>
-
-                    <div class="card glass valve-card" id="card-valve">
-                        <div class="card-header">
-                            <h3>Válvula</h3>
-                        </div>
-                        <div class="card-body valve-body">
-                            <div class="valve-status-indicator" id="valve-indicator">
-                                <span class="valve-icon" id="valve-icon">⏳</span>
-                                <span id="valve-status-text">...</span>
-                            </div>
-                            <button class="btn-toggle" id="btn-valve-toggle">Alternar</button>
-                        </div>
-                    </div>
-                </div>
-
-            </section>
-
-            <!-- ── Columna Derecha: Gráfico & Derivados ── -->
-            <section class="analysis-section">
-
-                <!-- Gráfico Real-Time -->
-                <div class="card glass chart-card">
-                    <div class="card-header chart-header-row">
-                        <h3>Historial en Tiempo Real (60s)</h3>
-                        <div class="chart-filters">
-                            <button id="filter-flow" class="btn-filter">Caudal</button>
-                            <button id="filter-temp" class="btn-filter">Temp</button>
-                            <button id="filter-both" class="btn-filter active">Ambos</button>
-                        </div>
-                    </div>
-                    <div class="card-body chart-body">
-                        <canvas id="realtimeChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Tabla de Derivados Fluidodinámicos -->
-                <div class="card glass derivatives-card">
-                    <div class="card-header">
-                        <h3>Parámetros Fluidodinámicos Derivados</h3>
-                    </div>
-                    <div class="card-body table-body">
-                        <div class="derivatives-grid">
-                            <div class="deriv-item">
-                                <span class="deriv-label">Régimen de Flujo</span>
-                                <span class="deriv-value badge" id="val-regime">—</span>
-                            </div>
-                            <div class="deriv-item">
-                                <span class="deriv-label">Número de Reynolds (Re)</span>
-                                <span class="deriv-value" id="val-reynolds">—</span>
-                            </div>
-                            <div class="deriv-item">
-                                <span class="deriv-label">Velocidad del Fluido (V)</span>
-                                <span class="deriv-value" id="val-velocity">— m/s</span>
-                            </div>
-                            <div class="deriv-item">
-                                <span class="deriv-label">Factor de Fricción (f)</span>
-                                <span class="deriv-value" id="val-friction">—</span>
-                            </div>
-                            <div class="deriv-item">
-                                <span class="deriv-label">Caída de Presión (ΔP/L)</span>
-                                <span class="deriv-value" id="val-pressdrop">— Pa/m</span>
-                            </div>
-                            <div class="deriv-item">
-                                <span class="deriv-label">Densidad del Agua (ρ)</span>
-                                <span class="deriv-value" id="val-density">— kg/m³</span>
-                            </div>
-                            <div class="deriv-item">
-                                <span class="deriv-label">Viscosidad Cinemática (ν)</span>
-                                <span class="deriv-value" id="val-kinvisc">— m²/s</span>
-                            </div>
-                            <div class="deriv-item">
-                                <span class="deriv-label">Viscosidad Dinámica (μ)</span>
-                                <span class="deriv-value" id="val-dynvisc">— Pa·s</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
+            </main>
+        </div>
     </div>
 
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+    <!-- MAIN APP SCRIPT -->
+    <script src="app.js" type="module"></script>
+    <script>
+        feather.replace();
+        
+        // Navigation Logic
+        const navItems = document.querySelectorAll('.nav-item');
+        const views = document.querySelectorAll('.view');
+        const titleEl = document.getElementById('current-view-title');
 
-    <!-- Firebase + App -->
-    <script type="module" src="app.js"></script>
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                navItems.forEach(n => n.classList.remove('active'));
+                item.classList.add('active');
+                
+                const targetId = item.getAttribute('data-target');
+                views.forEach(v => {
+                    v.classList.remove('active');
+                    if(v.id === targetId) v.classList.add('active');
+                });
+                
+                titleEl.textContent = item.textContent.trim();
+            });
+        });
+    </script>
 </body>
 </html>
+
+
+

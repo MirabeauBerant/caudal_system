@@ -1,23 +1,6 @@
 <testsuites name="results">
   <testsuite name="all" package="all">
-    <property name="random_seed" value="1785053900" />
-    <testcase name="test_01_temp_pipeline_i2c_bfm" classname="test_temp_display" file="C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py" lineno="444" time="54.81675958633423" sim_time_ns="1422200.0" ratio_time="25944.620052925442">
-      <failure error_type="AssertionError" error_msg="Test 01 falló" />
-    </testcase>
-    <testcase name="test_02_temp_sweep" classname="test_temp_display" file="C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py" lineno="520" time="0" sim_time_ns="0" ratio_time="0">
-      <skipped />
-    </testcase>
-    <testcase name="test_03_display_switch_modes" classname="test_temp_display" file="C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py" lineno="574" time="0" sim_time_ns="0" ratio_time="0">
-      <skipped />
-    </testcase>
-    <testcase name="test_04_seven_seg_decode" classname="test_temp_display" file="C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py" lineno="647" time="0" sim_time_ns="0" ratio_time="0">
-      <skipped />
-    </testcase>
-    <testcase name="test_05_dynamic_temp_change" classname="test_temp_display" file="C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py" lineno="721" time="0" sim_time_ns="0" ratio_time="0">
-      <skipped />
-    </testcase>
-    <testcase name="test_06_boundary_conditions" classname="test_temp_display" file="C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_temp_display.py" lineno="793" time="0" sim_time_ns="0" ratio_time="0">
-      <skipped />
-    </testcase>
+    <property name="random_seed" value="1786227720" />
+    <testcase name="test_fopid_closed_loop" classname="test_caudal_system" file="C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau\sim\test_caudal_system.py" lineno="187" time="1436.0995309352875" sim_time_ns="33003000.0" ratio_time="22980.997687887386" />
   </testsuite>
 </testsuites>

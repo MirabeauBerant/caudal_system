@@ -36,11 +36,13 @@ def main():
         rtl_dir / "seven_seg_driver.sv",
         rtl_dir / "led_status.sv",
         rtl_dir / "uart_tx.sv",
+        rtl_dir / "uart_rx.sv",
         rtl_dir / "pwm_generator.sv",
         rtl_dir / "i2c_master.sv",
         rtl_dir / "ads1115_ctrl.sv",
         rtl_dir / "pt100_linearizer.sv",
         rtl_dir / "kalman_temp.sv",
+        proj_dir / "calibrator_pt100" / "pt100_calibrator.sv",
         rtl_dir / "caudal_system_top.sv",
         Path("tb_caudal_system_cocotb.sv")
     ]

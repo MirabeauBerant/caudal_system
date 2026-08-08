@@ -1,15 +1,17 @@
-# Contexto Modulo Firmware (Caveman Style)
+# Contexto Firmware ESP32
 
-* Estado: Completado. Firebase integrado.
-* Avances:
-  - math_derivatives.h: Fórmulas Tilton-Taylor, Vogel, Haaland compilando ok.
-  - esp32_gateway.ino: Cliente HTTPS/REST. Transmisión telemetría PATCH ok. Recepción control válvula GET ok.
-  - Simulación: Script sim_firebase.py validado contra base datos real caudalimetro-tesis-553d4.
-  - esp32_gateway.ino: Parser UART actualizado a 15-bytes con CRC8-MAXIM. Decodificación de w_temp_kalman (PT100) en bytes 11-12. Recepción UART 100% OK.
-  - esp32_gateway.ino: Optimización Wi-Fi STA (WiFi.setSleep(false)) para compatibilidad con zonas portátiles móviles de 2.4 GHz.
+## Estado
+- Emulador HIL fugas integrado en ESP32 (`hil_leak_emulator.h`).
+- Intercepción PWM FPGA (GPIO 34) -> Bomba (GPIO 13).
+- Cero consumo LUTs FPGA.
 
-* HIL Testbench (hil_testbench/):
-  - fpga_comm actualizado: Parser 13-bytes CRC8-MAXIM. Struct FpgaReading con kp_raw, ki_raw, kd_raw, u_raw, status.
-  - Validación HIL ejecutada 2026-06-27: 20/20 PASS, 0 FAIL. 6 suites completas. 713s total.
-  - Ganancias adaptativas confirmadas hardware real. Kp 0.40-0.77, Ki 0.24-0.43, Kd 0.02-0.12 rango observado.
-  - EMA convergencia ~8-10s confirmada. Error max 0.49 L/min (jitter). Error típico 0.20-0.33 L/min.
+## Conexiones HIL
+- `PIN_114` FPGA -> `GPIO 34` ESP32 (PWM entrada).
+- `GPIO 13` ESP32 -> Driver MOSFET Bomba (PWM salida).
+- `PIN_118` FPGA -> `GPIO 16` ESP32 (UART RX).
+- `PIN_121` FPGA -> `GPIO 17` ESP32 (UART TX).
+
+## Calibración
+- Creado firmware `esp32_calibrator.ino`.
+- Adquisición por UART, CRC8, mínimos cuadrados en caliente y transmisión de coeficientes.
+- Integrado flush de buffer y formato Q4.12. Validación HIL 100% exitosa.

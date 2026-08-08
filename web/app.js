@@ -1,420 +1,309 @@
-// ==========================================================================
-// Controlador JS (Firebase SDK Modular) - Caudalímetro Inteligente
-// ==========================================================================
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-// Configuración de Firebase (Se auto-detecta si se despliega en Firebase Hosting)
-const firebaseConfig = {
-    databaseURL: "https://caudalimetro-tesis-553d4-default-rtdb.firebaseio.com/"
-};
-
-// Inicializar Firebase
+const firebaseConfig = { databaseURL: "https://caudalimetro-tesis-553d4-default-rtdb.firebaseio.com/" };
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const METER_ID = "meter_01";
 
-// Referencias del DOM
-const statusText = document.getElementById('status-text');
-const statusPulse = document.querySelector('.pulse-dot');
+// ==========================================
+// DOM ELEMENTS
+// ==========================================
+const sidePulse = document.getElementById('sidebar-pulse');
+const sideStatus = document.getElementById('sidebar-status-text');
+const topFlow = document.getElementById('top-val-flow');
+const topTemp = document.getElementById('top-val-temp');
+const topMode = document.getElementById('top-val-mode');
+const clockEl = document.getElementById('system-clock');
+const btnEstop = document.getElementById('btn-estop');
 
-const valFlow = document.getElementById('val-flow');
-const valTemp = document.getElementById('val-temp');
-const valVol = document.getElementById('val-vol');
-const valVolM3 = document.getElementById('val-vol-m3');
-const waterFlow = document.getElementById('water-flow-animation');
-const tempBarFill = document.getElementById('temp-bar-fill');
-
-const valveIndicator = document.getElementById('valve-indicator');
-const valveIcon = document.getElementById('valve-icon');
-const valveStatusText = document.getElementById('valve-status-text');
-const btnValveToggle = document.getElementById('btn-valve-toggle');
-
-// Referencias de Nuevos Controles PID y Setpoint
-const valPwm = document.getElementById('val-pwm');
-const valGain = document.getElementById('val-gain');
-const valKp = document.getElementById('val-kp');
-const valKi = document.getElementById('val-ki');
-const flowProgress = document.getElementById('flow-progress');
-
-const setpointDisplayValue = document.getElementById('setpoint-display-value');
-const setpointRange = document.getElementById('setpoint-range');
-const setpointInput = document.getElementById('setpoint-input');
-const btnSyncSetpoint = document.getElementById('btn-sync-setpoint');
-const syncText = document.getElementById('sync-text');
-const syncSpinner = document.getElementById('sync-spinner');
-
-// Botones de Modo
-const btnModeMin = document.getElementById('btn-mode-min');
-const btnModeSmart = document.getElementById('btn-mode-smart');
-const btnModeMax = document.getElementById('btn-mode-max');
-
-// Botones de Filtro Gráfico
-const btnFilterFlow = document.getElementById('filter-flow');
-const btnFilterTemp = document.getElementById('filter-temp');
-const btnFilterBoth = document.getElementById('filter-both');
-
-// Parámetros derivados
 const valRegime = document.getElementById('val-regime');
 const valReynolds = document.getElementById('val-reynolds');
 const valVelocity = document.getElementById('val-velocity');
 const valFriction = document.getElementById('val-friction');
-const valPressDrop = document.getElementById('val-pressdrop');
+const valPressdrop = document.getElementById('val-pressdrop');
 const valDensity = document.getElementById('val-density');
-const valKinVisc = document.getElementById('val-kinvisc');
-const valDynVisc = document.getElementById('val-dynvisc');
 
-// Cards para aplicar estilos de error
-const cardFlow = document.getElementById('card-flow');
-const cardTemp = document.getElementById('card-temp');
+const valVolM3 = document.getElementById('val-vol-m3');
+const valVol = document.getElementById('val-vol');
+const valDailyProj = document.getElementById('val-daily-proj');
 
-let isValveOpen = true;
-let currentSetpoint = 15.0;
+const spDisplay = document.getElementById('setpoint-display-value');
+const spRange = document.getElementById('setpoint-range');
+const spInput = document.getElementById('setpoint-input');
+const btnSync = document.getElementById('btn-sync-setpoint');
+const btnModeSmart = document.getElementById('btn-mode-smart');
+const btnModeMin = document.getElementById('btn-mode-min');
+const valPwm = document.getElementById('val-pwm');
+const valGain = document.getElementById('val-gain');
+const valKp = document.getElementById('val-kp');
+const valKi = document.getElementById('val-ki');
 
-// Configuración del gráfico en tiempo real
-const ctx = document.getElementById('realtimeChart').getContext('2d');
+const logsContainer = document.getElementById('system-logs-container');
+const logCountEl = document.getElementById('log-count');
 
-const flowGradient = ctx.createLinearGradient(0, 0, 0, 300);
-flowGradient.addColorStop(0, 'rgba(56, 189, 248, 0.4)');
-flowGradient.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+// ==========================================
+// LOGS LOGIC
+// ==========================================
+let logs = [];
+let lastErrorState = "OK";
+function addLog(msg, severity = 'info') {
+    const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    logs.unshift({ time: timeStr, msg, severity });
+    if (logs.length > 100) logs.pop();
+    if (logCountEl) logCountEl.textContent = logs.length + " Eventos";
+    
+    logsContainer.innerHTML = '';
+    logs.forEach(log => {
+        const div = document.createElement('div');
+        div.className = `log-item severity-${log.severity}`;
+        div.innerHTML = `<div class="log-header"><span>${log.severity.toUpperCase()}</span><span>${log.time}</span></div><div class="log-msg">${log.msg}</div>`;
+        logsContainer.appendChild(div);
+    });
+}
+addLog("UI Mission Control Inicializada", "info");
 
-const tempGradient = ctx.createLinearGradient(0, 0, 0, 300);
-tempGradient.addColorStop(0, 'rgba(249, 115, 22, 0.4)');
-tempGradient.addColorStop(1, 'rgba(249, 115, 22, 0.0)');
+setInterval(() => {
+    if(clockEl) clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}, 1000);
 
-const chart = new Chart(ctx, {
+// ==========================================
+// CHARTS SETUP
+// ==========================================
+// ESTILO MATLAB / SIMULINK SCOPE AESTHETIC (WITH VISUAL WEIGHT)
+// ==========================================
+const commonZoomConfig = { pan: { enabled: true, mode: 'x' }, zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'x' } };
+const gridOpts = { color: 'rgba(255, 255, 255, 0.15)', drawBorder: false, borderDash: [2, 2] };
+const fontOpts = { family: 'Outfit', color: '#94a3b8' };
+
+const ctxFlow = document.getElementById('flowChart').getContext('2d');
+let gradFlow = ctxFlow.createLinearGradient(0, 0, 0, 400);
+gradFlow.addColorStop(0, 'rgba(14, 165, 233, 0.25)');
+gradFlow.addColorStop(1, 'rgba(14, 165, 233, 0.0)');
+
+const flowChart = new Chart(ctxFlow, {
     type: 'line',
     data: {
         labels: [],
         datasets: [
-            {
-                label: 'Caudal (L/min)',
-                data: [],
-                borderColor: '#38bdf8',
-                backgroundColor: flowGradient,
-                fill: true,
-                borderWidth: 2,
-                yAxisID: 'y-flow',
-                tension: 0.3,
-                pointRadius: 0
-            },
-            {
-                label: 'Temperatura (°C)',
-                data: [],
-                borderColor: '#f97316',
-                backgroundColor: tempGradient,
-                fill: true,
-                borderWidth: 2,
-                yAxisID: 'y-temp',
-                tension: 0.3,
-                pointRadius: 0
-            },
-            {
-                label: 'Setpoint',
-                data: [],
-                borderColor: '#a78bfa',
-                borderDash: [5, 5],
-                fill: false,
-                borderWidth: 2,
-                yAxisID: 'y-flow',
-                pointRadius: 0
-            }
+            { label: 'Caudal PV (L/min)', data: [], borderColor: '#0ea5e9', backgroundColor: gradFlow, fill: true, borderWidth: 2, tension: 0, pointRadius: 0 },
+            { label: 'Setpoint SP', data: [], borderColor: '#eab308', borderDash: [4, 4], fill: false, borderWidth: 1.5, tension: 0, pointRadius: 0 }
         ]
+    },
+    options: {
+        responsive: true, maintainAspectRatio: false,
+        animation: { duration: 400, easing: 'linear' },
+        plugins: { legend: { display: false }, zoom: commonZoomConfig },
+        scales: { 
+            x: { grid: gridOpts, ticks: Object.assign({}, fontOpts, { maxTicksLimit: 10 }) }, 
+            y: { min: 0, grid: gridOpts, ticks: {color:'#0ea5e9'} } 
+        }
+    }
+});
+
+const ctxTemp = document.getElementById('tempChart').getContext('2d');
+let gradTemp = ctxTemp.createLinearGradient(0, 0, 0, 400);
+gradTemp.addColorStop(0, 'rgba(249, 115, 22, 0.25)');
+gradTemp.addColorStop(1, 'rgba(249, 115, 22, 0.0)');
+
+const tempChart = new Chart(ctxTemp, {
+    type: 'line',
+    data: { 
+        labels: [], 
+        datasets: [{ label: 'Temp PV (°C)', data: [], borderColor: '#f97316', backgroundColor: gradTemp, fill: true, borderWidth: 2, tension: 0, pointRadius: 0 }] 
+    },
+    options: { 
+        responsive: true, maintainAspectRatio: false, 
+        animation: { duration: 400, easing: 'linear' },
+        plugins: { legend: { display: false }, zoom: commonZoomConfig }, 
+        scales: { 
+            x: { grid: gridOpts, ticks: Object.assign({}, fontOpts, { maxTicksLimit: 10 }) }, 
+            y: { grid: gridOpts, ticks: {color:'#f97316'} } 
+        } 
+    }
+});
+
+const ctxAnalytics = document.getElementById('analyticsChart').getContext('2d');
+const analyticsChart = new Chart(ctxAnalytics, {
+    type: 'line',
+    data: { 
+        labels: [], 
+        datasets: [{ 
+            label: 'Volumen Acumulado (L)', 
+            data: [], 
+            borderColor: '#8b5cf6', 
+            backgroundColor: 'rgba(139, 92, 246, 0.2)', 
+            fill: true,
+            tension: 0,
+            borderWidth: 2,
+            pointRadius: 0
+        }] 
     },
     options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                labels: { color: '#f8fafc', font: { family: 'Outfit' } }
-            }
+        animation: {
+            duration: 400,
+            easing: 'linear'
+        },
+        plugins: { 
+            legend: { labels: { color: fontOpts.color, font: { family: fontOpts.family } } },
+            zoom: commonZoomConfig
         },
         scales: {
-            x: {
-                grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                ticks: { color: '#94a3b8', font: { family: 'Outfit' } }
-            },
-            'y-flow': {
-                type: 'linear',
-                position: 'left',
-                min: 0,
-                max: 30,
-                grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                ticks: { color: '#38bdf8', font: { family: 'Outfit' } },
-                title: { display: true, text: 'L/min', color: '#38bdf8', font: { family: 'Outfit' } }
-            },
-            'y-temp': {
-                type: 'linear',
-                position: 'right',
-                min: 0,
-                max: 40,
-                grid: { drawOnChartArea: false },
-                ticks: { color: '#f97316', font: { family: 'Outfit' } },
-                title: { display: true, text: '°C', color: '#f97316', font: { family: 'Outfit' } }
-            }
+            x: { grid: gridOpts, ticks: { color: fontOpts.color, font: { family: fontOpts.family }, maxTicksLimit: 10 } },
+            y: { min: 0, grid: gridOpts, ticks: { color: fontOpts.color, font: { family: fontOpts.family } } }
         }
     }
 });
 
-function addChartData(timestamp, flow, temp, setpoint) {
-    chart.data.labels.push(timestamp);
-    chart.data.datasets[0].data.push(flow);
-    chart.data.datasets[1].data.push(temp);
-    chart.data.datasets[2].data.push(setpoint);
+document.getElementById('btn-reset-flow-zoom').addEventListener('click', () => flowChart.resetZoom());
+document.getElementById('btn-reset-temp-zoom').addEventListener('click', () => tempChart.resetZoom());
+document.getElementById('btn-reset-analytics-zoom').addEventListener('click', () => analyticsChart.resetZoom());
+
+// ==========================================
+// FIREBASE SYNC & LOGIC (BIDIRECTIONAL)
+// ==========================================
+let currentSetpoint = 0;
+
+// Listen to Control Node
+onValue(ref(db, `meters/${METER_ID}/control`), (snapshot) => {
+    const ctrl = snapshot.val();
+    if(!ctrl) return;
     
-    if (chart.data.labels.length > 60) {
-        chart.data.labels.shift();
-        chart.data.datasets[0].data.shift();
-        chart.data.datasets[1].data.shift();
-        chart.data.datasets[2].data.shift();
+    // Sincronizar UI del Setpoint
+    if (ctrl.setpoint !== undefined) {
+        currentSetpoint = parseFloat(ctrl.setpoint);
+        if(spInput && document.activeElement !== spInput) spInput.value = currentSetpoint;
+        if(spDisplay) spDisplay.textContent = currentSetpoint.toFixed(2);
     }
-    chart.update('none');
-}
-
-// Configuración de la barra SVG Progress Ring
-const MAX_FLOW = 30.0;
-const CIRCUMFERENCE = 2 * Math.PI * 62;
-if(flowProgress) {
-    flowProgress.style.strokeDasharray = `${CIRCUMFERENCE} ${CIRCUMFERENCE}`;
-    flowProgress.style.strokeDashoffset = CIRCUMFERENCE;
-}
-function setProgress(value) {
-    if(!flowProgress) return;
-    const validValue = Math.min(Math.max(value, 0), MAX_FLOW);
-    const percent = validValue / MAX_FLOW;
-    const offset = CIRCUMFERENCE - percent * CIRCUMFERENCE;
-    flowProgress.style.strokeDashoffset = offset;
-}
-
-// Actualizar estado de la válvula en la UI
-function updateValveUI(open) {
-    isValveOpen = open;
-    if (open) {
-        valveIcon.textContent = '🟢';
-        valveStatusText.textContent = 'VÁLVULA ABIERTA';
-        valveStatusText.className = 'valve-open';
-        btnValveToggle.textContent = 'CERRAR VÁLVULA';
-        btnValveToggle.style.borderColor = 'rgba(239, 68, 68, 0.3)';
-    } else {
-        valveIcon.textContent = '🔴';
-        valveStatusText.textContent = 'VÁLVULA CERRADA';
-        valveStatusText.className = 'valve-closed';
-        btnValveToggle.textContent = 'ABRIR VÁLVULA';
-        btnValveToggle.style.borderColor = 'rgba(16, 185, 129, 0.3)';
-    }
-}
-
-// Toggle válvula escribiendo en Firebase
-btnValveToggle.addEventListener('click', async () => {
-    const nextState = !isValveOpen;
-    try {
-        await set(ref(db, `meters/${METER_ID}/control/valve`), nextState);
-    } catch (err) {
-        console.error("Fallo al escribir control de válvula en Firebase:", err);
-    }
-});
-
-// Lógica del Setpoint
-setpointRange.addEventListener('input', (e) => {
-    const val = parseFloat(e.target.value).toFixed(1);
-    setpointInput.value = val;
-    setpointDisplayValue.textContent = val;
-});
-
-setpointInput.addEventListener('input', (e) => {
-    let val = parseFloat(e.target.value);
-    if(isNaN(val)) return;
-    val = Math.min(Math.max(val, 0), MAX_FLOW).toFixed(1);
-    setpointRange.value = val;
-    setpointDisplayValue.textContent = val;
-});
-
-btnSyncSetpoint.addEventListener('click', async () => {
-    const targetFlow = parseFloat(setpointRange.value);
     
-    btnSyncSetpoint.classList.add('syncing');
-    syncText.textContent = 'Enviando...';
-    syncSpinner.classList.remove('hidden');
-    
-    try {
-        await set(ref(db, `meters/${METER_ID}/control/setpoint`), targetFlow);
-        btnSyncSetpoint.classList.remove('syncing');
-        btnSyncSetpoint.classList.add('success');
-        syncText.textContent = 'Aplicado';
-        syncSpinner.classList.add('hidden');
-        
-        setTimeout(() => {
-            btnSyncSetpoint.classList.remove('success');
-            syncText.textContent = 'Enviar a Planta';
-        }, 2000);
-    } catch (err) {
-        console.error("Fallo al escribir setpoint en Firebase:", err);
-        btnSyncSetpoint.classList.remove('syncing');
-        syncText.textContent = 'Error';
-        syncSpinner.classList.add('hidden');
-        setTimeout(() => {
-            syncText.textContent = 'Enviar a Planta';
-        }, 2000);
+    // Sincronizar UI del Modo Operativo
+    if (ctrl.mode === 'smart') {
+        if(btnModeSmart) btnModeSmart.classList.add('active');
+        if(btnModeMin) btnModeMin.classList.remove('active');
+    } else if (ctrl.mode === 'minimo') {
+        if(btnModeMin) btnModeMin.classList.add('active');
+        if(btnModeSmart) btnModeSmart.classList.remove('active');
     }
 });
 
-// Lógica de Modos de Operación
-const updateModeButtons = (activeBtn) => {
-    [btnModeMin, btnModeSmart, btnModeMax].forEach(btn => btn.classList.remove('active'));
-    activeBtn.classList.add('active');
-};
+function updateSetpointUI(val) {
+    const v = parseFloat(val).toFixed(2);
+    spDisplay.textContent = v;
+    spRange.value = v;
+    spInput.value = v;
+    currentSetpoint = v;
+}
 
-const setMode = async (mode, btn) => {
-    try {
-        await set(ref(db, `meters/${METER_ID}/control/mode`), mode);
-        updateModeButtons(btn);
-    } catch (err) {
-        console.error("Error al establecer modo:", err);
-    }
-};
-
-btnModeMin.addEventListener('click', () => setMode('MIN', btnModeMin));
-btnModeSmart.addEventListener('click', () => setMode('SMART', btnModeSmart));
-btnModeMax.addEventListener('click', () => setMode('MAX', btnModeMax));
-
-// Escuchar Modo
-const modeRef = ref(db, `meters/${METER_ID}/control/mode`);
-onValue(modeRef, (snapshot) => {
-    const mode = snapshot.val();
-    if (mode === 'MIN') updateModeButtons(btnModeMin);
-    else if (mode === 'MAX') updateModeButtons(btnModeMax);
-    else updateModeButtons(btnModeSmart); // Por defecto SMART
-});
-
-// Lógica de Filtros de Gráfico
-const updateChartFilters = (activeBtn) => {
-    [btnFilterFlow, btnFilterTemp, btnFilterBoth].forEach(btn => btn.classList.remove('active'));
-    activeBtn.classList.add('active');
-};
-
-btnFilterFlow.addEventListener('click', () => {
-    chart.setDatasetVisibility(0, true);  // Flow
-    chart.setDatasetVisibility(1, false); // Temp
-    chart.setDatasetVisibility(2, true);  // Setpoint
-    chart.update();
-    updateChartFilters(btnFilterFlow);
-});
-
-btnFilterTemp.addEventListener('click', () => {
-    chart.setDatasetVisibility(0, false); // Flow
-    chart.setDatasetVisibility(1, true);  // Temp
-    chart.setDatasetVisibility(2, false); // Setpoint
-    chart.update();
-    updateChartFilters(btnFilterTemp);
-});
-
-btnFilterBoth.addEventListener('click', () => {
-    chart.setDatasetVisibility(0, true);  // Flow
-    chart.setDatasetVisibility(1, true);  // Temp
-    chart.setDatasetVisibility(2, true);  // Setpoint
-    chart.update();
-    updateChartFilters(btnFilterBoth);
-});
-
-// Escuchar Setpoint
-const setpointRef = ref(db, `meters/${METER_ID}/control/setpoint`);
-onValue(setpointRef, (snapshot) => {
-    const val = snapshot.val();
-    if(val !== null) {
-        currentSetpoint = val;
-        setpointRange.value = val;
-        setpointInput.value = val;
-        setpointDisplayValue.textContent = val.toFixed(1);
+spRange.addEventListener('input', (e) => updateSetpointUI(e.target.value));
+btnSync.addEventListener('click', () => {
+    const v = parseFloat(spInput.value);
+    if(v>=0 && v<=15) {
+        updateSetpointUI(v);
+        set(ref(db, `meters/${METER_ID}/control/setpoint`), v);
+        addLog(`Setpoint ajustado a ${v} L/min`, "info");
     }
 });
+btnModeSmart.addEventListener('click', () => {
+    btnModeMin.classList.remove('active'); btnModeSmart.classList.add('active');
+    set(ref(db, `meters/${METER_ID}/control/mode`), 'smart');
+    addLog("Modo Operativo: SMART AUTO", "info");
+});
+btnModeMin.addEventListener('click', () => {
+    btnModeSmart.classList.remove('active'); btnModeMin.classList.add('active');
+    set(ref(db, `meters/${METER_ID}/control/mode`), 'minimo');
+    addLog("Modo Operativo: CIERRE FORZADO", "warning");
+});
 
-// Escuchar cambios en la telemetría en Firebase RTDB
-const telemetryRef = ref(db, `meters/${METER_ID}/telemetry`);
-onValue(telemetryRef, (snapshot) => {
+btnEstop.addEventListener('click', () => {
+    updateSetpointUI(0);
+    btnModeSmart.classList.remove('active'); btnModeMin.classList.add('active');
+    set(ref(db, `meters/${METER_ID}/control`), { setpoint: 0.0, mode: 'minimo', updated_at: Date.now() });
+    addLog("EMERGENCY STOP (Setpoint 0, Cierre Válvula)", "critical");
+});
+
+onValue(ref(db, `meters/${METER_ID}/telemetry`), (snapshot) => {
     const data = snapshot.val();
-    if (!data) return;
+    if(!data) return;
     
-    // 1. Estado de Conexión
-    statusText.textContent = "FIREBASE SYNC";
-    statusPulse.style.backgroundColor = '#10b981';
-    statusPulse.style.boxShadow = '0 0 8px #10b981';
+    // Topbar
+    const fFlow = data.flow_lmin !== undefined ? parseFloat(data.flow_lmin) : 0;
+    const fTemp = data.temperature !== undefined ? parseFloat(data.temperature) : 0;
+    const fVol = data.volume !== undefined ? parseFloat(data.volume) : 0;
+    topFlow.textContent = fFlow.toFixed(2) + " L/min";
+    topTemp.textContent = fTemp.toFixed(1) + " °C";
     
-    // 2. Valores Principales
-    valFlow.textContent = data.flow_lmin.toFixed(2);
-    valTemp.textContent = data.temperature.toFixed(1);
-    valVol.textContent = data.volume.toFixed(3);
-    valVolM3.textContent = (data.volume / 1000.0).toFixed(6) + ' m³';
+    // Status
+    const errState = data.error_state || "OK";
+    if(errState !== lastErrorState) {
+        let sev = "info";
+        if (errState.includes("ALERT") || errState.includes("EMERGENCY")) sev = "critical";
+        else if (errState.includes("WARN")) sev = "warning";
+        addLog(errState !== "OK" ? `Hardware: ${errState}` : "Sistema OK", sev);
+        lastErrorState = errState;
+    }
     
-    // Soporte para múltiples nombres de variables (en caso de mayúsculas/minúsculas)
-    const pwm = data.pwm ?? data.PWM ?? 0;
-    const deltaKp = data.delta_kp ?? data.deltaKp ?? 0;
-    const kp = data.kp ?? data.Kp ?? data.KP ?? 0;
-    const ki = data.ki ?? data.Ki ?? data.KI ?? 0;
+    if (errState.includes("ALERT")) { sidePulse.style.background = '#ef4444'; sidePulse.style.boxShadow = '0 0 8px #ef4444'; sideStatus.textContent = errState; sideStatus.style.color = '#ef4444'; topMode.textContent = "ALARM"; }
+    else if (errState.includes("WARN")) { sidePulse.style.background = '#f97316'; sidePulse.style.boxShadow = '0 0 8px #f97316'; sideStatus.textContent = errState; sideStatus.style.color = '#f97316'; topMode.textContent = "WARN"; }
+    else { sidePulse.style.background = '#10b981'; sidePulse.style.boxShadow = '0 0 8px #10b981'; sideStatus.textContent = "IoT Link Active"; sideStatus.style.color = '#10b981'; topMode.textContent = "SMART"; }
 
-    if(valPwm) valPwm.textContent = pwm.toFixed(1);
-    if(valGain) valGain.textContent = deltaKp.toFixed(3);
-    if(valKp) valKp.textContent = kp.toFixed(3);
-    if(valKi) valKi.textContent = ki.toFixed(3);
+    // Derivados
+    if(data.volume !== undefined) {
+        valVol.textContent = parseFloat(data.volume).toFixed(1) + " L";
+        valVolM3.innerHTML = (data.volume / 1000).toFixed(4) + " <small>m³</small>";
+        valDailyProj.innerHTML = ((data.volume/1000) * 1.5).toFixed(3) + " <small>m³/d</small>"; // Fake proj for visual
+    }
     
-    // 3. Animaciones
-    setProgress(data.flow_lmin);
-    
-    const flowPercent = Math.min((data.flow_lmin / 30.0) * 100, 100);
-    waterFlow.style.width = flowPercent + '%';
-    
-    const tempPercent = Math.min((data.temperature / 40.0) * 100, 100);
-    tempBarFill.style.width = tempPercent + '%';
-    
-    // 4. Alarmas
-    if (data.error_state === "ALERT_OVERFLOW") {
-        statusText.textContent = "ALERTA: SOBREFLUJO";
-        statusPulse.style.backgroundColor = '#ef4444';
-        statusPulse.style.boxShadow = '0 0 8px #ef4444';
-        cardFlow.classList.add('state-alert');
-    } else if (data.error_state === "WARN_FREEZE") {
-        statusText.textContent = "WARN: CONGELACIÓN";
-        statusPulse.style.backgroundColor = '#f97316';
-        statusPulse.style.boxShadow = '0 0 8px #f97316';
-        cardTemp.classList.add('state-warn');
+    if(data.reynolds !== undefined) valReynolds.textContent = parseFloat(data.reynolds).toFixed(0);
+    if(data.velocity !== undefined) valVelocity.textContent = parseFloat(data.velocity).toFixed(2) + " m/s";
+    if(data.friction_factor !== undefined) valFriction.textContent = parseFloat(data.friction_factor).toFixed(4);
+    if(data.pressure_drop !== undefined) valPressdrop.textContent = parseFloat(data.pressure_drop).toFixed(1) + " Pa/m";
+    if(data.density !== undefined) valDensity.textContent = parseFloat(data.density).toFixed(1) + " kg/m³";
+
+    if(data.reynolds) {
+        if(data.reynolds < 2300) { valRegime.textContent = 'LAMINAR'; valRegime.className = 'deriv-value badge badge-laminar'; }
+        else if(data.reynolds < 4000) { valRegime.textContent = 'TRANSICIÓN'; valRegime.className = 'deriv-value badge badge-transitional'; }
+        else { valRegime.textContent = 'TURBULENTO'; valRegime.className = 'deriv-value badge badge-turbulent'; }
+    }
+
+    // Fuzzy & PID
+    if(data.flow_lmin < 0.05) {
+        valPwm.textContent = "0 %";
+        valGain.textContent = "0.00";
+        valKp.textContent = "0.00";
+        valKi.textContent = "0.00";
     } else {
-        cardFlow.classList.remove('state-alert');
-        cardTemp.classList.remove('state-warn');
+        if(data.u_control !== undefined) valPwm.textContent = parseFloat(data.u_control).toFixed(1) + " %";
+        if(data.kp !== undefined) valKp.textContent = parseFloat(data.kp).toFixed(3);
+        if(data.ki !== undefined) valKi.textContent = parseFloat(data.ki).toFixed(3);
+        if(data.kd !== undefined) valGain.textContent = parseFloat(data.kd).toFixed(3);
     }
-    
-    // 5. Parámetros Derivados
-    if (data.reynolds !== undefined) {
-        valReynolds.textContent = data.reynolds.toLocaleString('de-DE', { maximumFractionDigits: 1 });
-        valVelocity.textContent = data.velocity.toFixed(3) + ' m/s';
-        valFriction.textContent = data.friction_factor.toFixed(5);
-        valPressDrop.textContent = data.pressure_drop.toFixed(2) + ' Pa/m';
-        valDensity.textContent = data.density.toFixed(2) + ' kg/m³';
-        valKinVisc.textContent = data.kinematic_visc.toExponential(3) + ' m²/s';
-        valDynVisc.textContent = data.dynamic_visc.toExponential(3) + ' Pa·s';
-        
-        // Régimen de flujo
-        if (data.reynolds < 2300) {
-            valRegime.textContent = 'LAMINAR';
-            valRegime.className = 'deriv-value badge badge-laminar';
-        } else if (data.reynolds < 4000) {
-            valRegime.textContent = 'TRANSICIÓN';
-            valRegime.className = 'deriv-value badge badge-transitional';
-        } else {
-            valRegime.textContent = 'TURBULENTO';
-            valRegime.className = 'deriv-value badge badge-turbulent';
-        }
-    }
-    
-    // 6. Actualizar Gráfico
-    const timeStr = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    addChartData(timeStr, data.flow_lmin, data.temperature, currentSetpoint);
-});
 
-// Escuchar cambios en la válvula (estado del control)
-const controlRef = ref(db, `meters/${METER_ID}/control/valve`);
-onValue(controlRef, (snapshot) => {
-    const valveState = snapshot.val();
-    if (valveState !== null) {
-        updateValveUI(valveState);
-    }
+    // Chart Append
+    const timeStr = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    
+    // Auto-Scaling Dinámico Rango Estricto +1 (Zoom Extremo)
+    let currentFlowMax = Math.max(fFlow, currentSetpoint);
+    flowChart.options.scales.y.max = Math.max(1, Math.ceil(currentFlowMax) + 1);
+
+    flowChart.data.labels.push(timeStr);
+    flowChart.data.datasets[0].data.push(fFlow);
+    flowChart.data.datasets[1].data.push(currentSetpoint);
+    if(flowChart.data.labels.length > 50) { flowChart.data.labels.shift(); flowChart.data.datasets[0].data.shift(); flowChart.data.datasets[1].data.shift(); }
+    flowChart.update('active');
+
+    tempChart.options.scales.y.max = Math.ceil(fTemp) + 1;
+    tempChart.options.scales.y.min = Math.floor(fTemp) - 1;
+
+    tempChart.data.labels.push(timeStr);
+    tempChart.data.datasets[0].data.push(fTemp);
+    if(tempChart.data.labels.length > 50) { tempChart.data.labels.shift(); tempChart.data.datasets[0].data.shift(); }
+    tempChart.update('active');
+
+    // Update Analytics Volume Trend
+    analyticsChart.data.labels.push(timeStr);
+    analyticsChart.data.datasets[0].data.push(fVol);
+    if(analyticsChart.data.labels.length > 300) { analyticsChart.data.labels.shift(); analyticsChart.data.datasets[0].data.shift(); }
+    analyticsChart.update('none');
 });

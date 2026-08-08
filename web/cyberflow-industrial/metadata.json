@@ -1,0 +1,6 @@
+{
+  "name": "CyberFlow Industrial",
+  "description": "High-precision SCADA and Edge-AI industrial water telemetry, valve control, and predictive maintenance dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

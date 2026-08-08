@@ -1,0 +1,21 @@
+block_diagram
+  direction LR
+  
+  node Setpoint [label="r(t)\nSetpoint"]
+  node Sum [shape=circle label="Σ"]
+  node Controller [shape=rect label="Controlador\nDifuso/FOPID\n(FPGA MAX 10)"]
+  node DAC [shape=rect label="PWM\nDriver"]
+  node Plant [shape=rect label="Planta:\nElectroválvula +\nTubería"]
+  node Sensor [shape=rect label="YF-S201\n(Efecto Hall)"]
+  
+  edge Setpoint -> Sum
+  edge Sum -> Controller [label=" e(t)"]
+  edge Controller -> DAC [label=" u(t)"]
+  edge DAC -> Plant [label=" Voltaje"]
+  edge Plant -> Sensor [label=" Caudal\nq(t)"]
+  
+  // Feedback loop
+  edge Sensor -> Sum [label=" y(t)"] {
+    direction = down
+    routing = ortho
+  }

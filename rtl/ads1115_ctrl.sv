@@ -53,12 +53,15 @@ module ads1115_ctrl #(
     ST_WAIT     = 5'd5,
     ST_PTR_0    = 5'd6,
     ST_PTR_1    = 5'd7,
-    ST_RD_0     = 5'd8,
-    ST_RD_MSB   = 5'd9,
-    ST_RD_LSB   = 5'd10,
-    ST_RD_DONE  = 5'd11,
-    ST_WAIT_I2C = 5'd12
+    ST_DELAY_TBUF= 5'd8,
+    ST_RD_0     = 5'd9,
+    ST_RD_MSB   = 5'd10,
+    ST_RD_LSB   = 5'd11,
+    ST_RD_DONE  = 5'd12,
+    ST_WAIT_I2C = 5'd13
   } ads_st_t;
+
+  logic [7:0] r_delay_cnt;
 
   ads_st_t r_st;
   ads_st_t r_st_next;
@@ -98,6 +101,7 @@ module ads1115_ctrl #(
       r_msb_latch <= '0;
       o_adc_raw   <= '0;
       o_valid     <= 1'b0;
+      r_delay_cnt <= '0;
     end else begin
       o_valid <= 1'b0;
 
@@ -165,8 +169,20 @@ module ads1115_ctrl #(
           r_i2c_stop  <= 1'b1; // STOP
           r_i2c_rw    <= 1'b0;
           r_i2c_data  <= ADS_REG_CNV;
-          r_st_next   <= ST_RD_0;
+          r_st_next   <= ST_DELAY_TBUF;
           r_st        <= ST_WAIT_I2C;
+        end
+
+        ST_DELAY_TBUF: begin
+          // Delay to satisfy I2C T_BUF (Bus Free Time) before next START
+          // ADS1115 requires at least 1.3us in Fast Mode.
+          // 128 cycles at 50MHz = 2.56us.
+          if (r_delay_cnt < 8'd128) begin
+            r_delay_cnt <= r_delay_cnt + 1'b1;
+          end else begin
+            r_delay_cnt <= '0;
+            r_st        <= ST_RD_0;
+          end
         end
 
         // ─────────────── READ ───────────────
@@ -216,9 +232,18 @@ module ads1115_ctrl #(
             end
           end
 
-          // Si el maestro ya no está ocupado y ya bajamos valid, avanzar de estado
+          // Si el maestro ya no está ocupado y ya bajamos valid, evaluar resultado
           if (!i_i2c_busy && !r_i2c_valid) begin
-            r_st <= r_st_next;
+            // Evaluación de NACK: Si el esclavo NACKea durante una escritura de dirección/registro (i_rw=0)
+            if (!r_i2c_rw && i_i2c_ack) begin
+              // Abortar secuencia actual si el ADS1115 no responde (NACK)
+              if (r_st_next == ST_INIT_1 || r_st_next == ST_INIT_2 || r_st_next == ST_INIT_3)
+                r_st <= ST_RESET; // Reintentar INIT completo
+              else
+                r_st <= ST_WAIT;  // Reintentar lectura en la siguiente ventana
+            end else begin
+              r_st <= r_st_next;
+            end
           end
         end
 

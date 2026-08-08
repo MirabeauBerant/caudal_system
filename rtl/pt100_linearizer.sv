@@ -31,11 +31,11 @@
 //=============================================================================
 
 module pt100_linearizer #(
-  parameter int signed   OFFSET_COUNTS = 32'sd3648,    // (V_offset+V_min)/LSB
-  parameter int unsigned SCALE_NUM     = 1882,          // Numerador escala × 2^10
+  parameter int signed   OFFSET_COUNTS = 32'sd4267,    // Offset estandarizado 0.80V
+  parameter int unsigned SCALE_NUM     = 1928,          // Numerador escala × 2^10
   parameter int unsigned SCALE_SHIFT   = 10,            // Bits de desplazamiento
-  parameter int signed   T_MIN_Q88     = 16'sd0,        // 0 °C en Q8.8
-  parameter int signed   T_MAX_Q88     = 16'sd32767     // 127.99 °C × 256 (maximo para signed 16-bit)
+  parameter int signed   T_MIN_Q88     = -16'sd2560,    // -10 °C en Q8.8 (-10 * 256)
+  parameter int signed   T_MAX_Q88     = 16'sd23040     // 90 °C en Q8.8 (90 * 256)
 )(
   input  logic               i_clk,
   input  logic               i_rst_n,

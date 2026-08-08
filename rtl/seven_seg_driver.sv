@@ -159,7 +159,10 @@ module seven_seg_driver #(
 
     // Habilitación de dígito: activo bajo (solo 1 dígito encendido a la vez).
     o_digit_en = 4'b1111;                  // Todos deshabilitados por defecto
-    o_digit_en[r_active_digit] = 1'b0;     // Habilitar solo el dígito activo
+    // Añadir Blanking temporal al inicio del slot para evitar Ghosting (~2.5 µs @ 50MHz)
+    if (r_mux_count > 125) begin
+      o_digit_en[r_active_digit] = 1'b0;   // Habilitar solo el dígito activo
+    end
   end
 
 endmodule : seven_seg_driver

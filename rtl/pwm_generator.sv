@@ -20,8 +20,8 @@
 module pwm_generator #(
   parameter int CLK_FREQ     = 50_000_000,
   parameter int PWM_FREQ     = 50,
-  parameter int MIN_DUTY     = 50_000,
-  parameter int MAX_DUTY     = 100_000
+  parameter int MIN_DUTY     = 0,
+  parameter int MAX_DUTY     = CLK_FREQ / PWM_FREQ
 )(
   input  logic        clk,
   input  logic        rst_n,

@@ -1,73 +1,126 @@
 """
-hil_runner.py — Envía comando 'a' al ESP32 HIL y captura salida.
-Uso: python hil_runner.py [COM_PORT]
+hil_runner.py — Capturador y Analizador en Tiempo Real del Banco Hidráulico Físico (Nivel 3)
+Proyecto: Caudalímetro Inteligente Fuzzy-FOPID
+Autor: Berante Mirabeau
+
+Uso: python hil_runner.py [COM_PORT] [DURACION_SEG]
+Ejemplo: python hil_runner.py COM3 60
 """
-import serial
+
 import sys
 import time
+import re
+import csv
 import io
 
-PORT = sys.argv[1] if len(sys.argv) > 1 else "COM3"
-BAUD = 115200
-TIMEOUT_TOTAL = 900  # 15 minutos máximo para todas las suites
-OUTPUT_FILE = "hil_results.txt"
+try:
+    import serial
+    import serial.tools.list_ports
+    HAS_SERIAL = True
+except ImportError:
+    HAS_SERIAL = False
 
-# Forzar salida UTF-8
+PORT = sys.argv[1] if len(sys.argv) > 1 else "COM3"
+DURATION = int(sys.argv[2]) if len(sys.argv) > 2 else 60
+OUTPUT_CSV = "real_hardware_telemetry.csv"
+
+# Forzar consola UTF-8
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
-print(f"[HIL] Abriendo {PORT} @ {BAUD}...")
-ser = serial.Serial(PORT, BAUD, timeout=1)
-time.sleep(2)  # Esperar reset de ESP32
+def list_available_ports():
+    if not HAS_SERIAL:
+        print("[WARN] pyserial no instalado.")
+        return []
+    ports = list(serial.tools.list_ports.comports())
+    print("\n--- Puertos COM Disponibles en el Sistema ---")
+    for p in ports:
+        print(f"  {p.device}: {p.description}")
+    return [p.device for p in ports]
 
-log_lines = []
+def run_real_hardware_test():
+    print("=========================================================================")
+    print("  CAPTURA EN TIEMPO REAL — BANCO FÍSICO Y FPGA (NIVEL 3)")
+    print("=========================================================================")
 
-def log_print(text):
-    print(text)
-    log_lines.append(text)
+    available = list_available_ports()
+    
+    if not HAS_SERIAL:
+        print("[ERROR] Por favor instala pyserial (`pip install pyserial`) para ejecutar la prueba en tiempo real.")
+        return
 
-# Leer basura inicial / menú
-while ser.in_waiting:
-    line = ser.readline().decode('utf-8', errors='replace').rstrip()
-    log_print(line)
+    target_port = PORT
+    if available and target_port not in available:
+        print(f"[WARN] El puerto {target_port} no fue detectado explícitamente.")
+        if available:
+            print(f"-> Usando puerto detectado por defecto: {available[0]}")
+            target_port = available[0]
 
-# Enviar comando 'a' + newline para ejecutar todas las suites
-log_print("\n[HIL] Enviando comando 'a' (ejecutar todas las suites)...")
-ser.write(b'a\n')
-ser.flush()
+    print(f"\nConectando a {target_port} @ 115200 baudios...")
+    try:
+        ser = serial.Serial(target_port, 115200, timeout=1)
+    except Exception as e:
+        print(f"[ERROR] No se pudo abrir {target_port}: {e}")
+        print("Sugerencia: Revisa que el cable micro-USB del ESP32 esté conectado y que el puerto no esté en uso por la consola de Arduino.")
+        return
 
-# Leer salida hasta que termine o timeout
-start = time.time()
-last_data_time = time.time()
-finished = False
+    time.sleep(2)  # Esperar estabilización del ESP32
 
-while (time.time() - start) < TIMEOUT_TOTAL:
-    if ser.in_waiting:
-        line = ser.readline().decode('utf-8', errors='replace').rstrip()
-        log_print(line)
-        last_data_time = time.time()
-        
-        # Detectar fin de ejecución
-        if "REPORTE FINAL" in line:
-            # Leer las últimas líneas del reporte
-            time.sleep(3)
-            while ser.in_waiting:
-                line = ser.readline().decode('utf-8', errors='replace').rstrip()
-                log_print(line)
-            finished = True
-            break
-    else:
-        time.sleep(0.1)
-        # Si no hay datos por 5 minutos después de la última lectura, abortar
-        if (time.time() - last_data_time) > 300:
-            log_print("[HIL] TIMEOUT: Sin datos por 5 minutos.")
-            break
+    print(f"\n[OK] Conexión establecida. Capturando telemetría real por {DURATION} segundos...")
+    print("Leyendo datos del sensor YF-S201, PT100 y control Fuzzy-FOPID desde la FPGA...\n")
 
-elapsed = time.time() - start
-log_print(f"\n[HIL] Finalizado. Tiempo total: {elapsed:.1f}s")
-ser.close()
+    headers = ["timestamp_sec", "flow_lmin", "temp_c", "kp", "ki", "kd", "u_control", "status"]
+    rows = []
 
-# Guardar resultados a archivo
-with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-    for line in log_lines:
-        f.write(line + '\n')
-log_print(f"[HIL] Resultados guardados en {OUTPUT_FILE}")
+    # Regex para extraer datos de la telemetría enviada por el ESP32
+    # Formato esperado: [FPGA UART] Caudal: 10.250 L/min | Temp: 22.50 °C | Kp: 3.43 | Ki: 1.16 | Kd: 0.15 | U: 45.20 | Status: 0x01
+    pattern = re.compile(
+        r"Caudal:\s*([\d.]+)\s*L/min\s*\|\s*Temp:\s*([\d.]+)\s*°C\s*\|\s*Kp:\s*([\d.]+)\s*\|\s*Ki:\s*([\d.]+)\s*\|\s*Kd:\s*([\d.]+)\s*\|\s*U:\s*([\d.]+)\s*\|\s*Status:\s*(0x[0-9A-Fa-f]+)"
+    )
+
+    start_time = time.time()
+    last_print = time.time()
+
+    while (time.time() - start_time) < DURATION:
+        if ser.in_waiting:
+            line = ser.readline().decode('utf-8', errors='replace').strip()
+            if "Caudal:" in line:
+                match = pattern.search(line)
+                if match:
+                    t_rel = round(time.time() - start_time, 3)
+                    flow = float(match.group(1))
+                    temp = float(match.group(2))
+                    kp   = float(match.group(3))
+                    ki   = float(match.group(4))
+                    kd   = float(match.group(5))
+                    u    = float(match.group(6))
+                    st   = match.group(7)
+
+                    rows.append([t_rel, flow, temp, kp, ki, kd, u, st])
+                    
+                    if time.time() - last_print >= 1.0:
+                        print(f"  [{t_rel:5.1f}s] Caudal: {flow:6.3f} L/min | Temp: {temp:5.2f} °C | Kp: {kp:4.2f} | Ki: {ki:4.2f} | Kd: {kd:4.2f} | U: {u:5.2f}")
+                        last_print = time.time()
+        else:
+            time.sleep(0.01)
+
+    ser.close()
+    print(f"\n[OK] Captura finalizada. Total muestras capturadas: {len(rows)}")
+
+    # Guardar en CSV
+    with open(OUTPUT_CSV, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(headers)
+        writer.writerows(rows)
+    print(f"[OK] Telemetría real exportada exitosamente a {OUTPUT_CSV}")
+
+    # Análisis rápido de métricas reales
+    if rows:
+        flows = [r[1] for r in rows]
+        q_max = max(flows)
+        q_mean_ss = sum(flows[-int(len(flows)*0.3):]) / max(1, int(len(flows)*0.3)) # Promedio del último 30%
+        print("\n--- Resultados del Banco Físico Real ---")
+        print(f"  Caudal Promedio Estacionario: {q_mean_ss:.3f} L/min")
+        print(f"  Pico Máximo Registrado:       {q_max:.3f} L/min")
+
+if __name__ == "__main__":
+    run_real_hardware_test()

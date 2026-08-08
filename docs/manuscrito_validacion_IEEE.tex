@@ -1,0 +1,85 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{cite}
+\usepackage{url}
+
+\begin{document}
+
+\title{Sistema Inteligente de Medición y Control de Caudal Embebido en FPGA mediante Lógica Difusa y Control FOPID}
+
+\author{Berante~Mirabeau,~\IEEEmembership{UNSAAC, Ingeniería Electrónica}%
+\thanks{Este trabajo fue desarrollado como parte del proyecto de investigación y tesis en Ingeniería Electrónica en la Universidad Nacional de San Antonio Abad del Cusco (UNSAAC), Cusco, Perú.}}
+
+\markboth{IEEE Transactions on Instrumentation and Measurement,~Vol.~XX, No.~XX,~2026}%
+{Mirabeau: Sistema Inteligente de Medición y Control de Caudal Embebido en FPGA}
+
+\maketitle
+
+\begin{abstract}
+En este trabajo se presenta el diseño, implementación y validación experimental de un sistema inteligente de medición y control de caudal residencial embebido en una FPGA Intel MAX 10. El sistema integra un controlador de Orden Fraccionario ($PI^\lambda D^\mu$) de latencia ultrabaja autosintonizado dinámicamente mediante un supervisor difuso de tipo Takagi-Sugeno. Se implementó una cadena de adquisición con filtrado estocástico de Kalman para compensación de derivas térmicas en sensores PT100 y filtrado exponencial (EMA) para señales de turbina YF-S201. La validación en lazo cerrado demuestra un tiempo de establecimiento de $15.23 \pm 0.69$ ms, un sobreimpulso de $0.23\%$ y la eliminación del golpe de ariete. Se evaluó la significancia estadística del desempeño dinámico mediante pruebas de Mann-Whitney U ($p < 1.0 \times 10^{-10}$) y se caracterizó la incertidumbre metrológica combinada mediante modelos analíticos GUM y simulaciones Monte Carlo ($N=10\,000$), obteniendo una incertidumbre expandida $U = \pm 3.48\%$ ($k=2$, $95\%$ de confianza), en conformidad con la norma ISO 4064 Clase 2.
+\end{abstract}
+
+\begin{IEEEkeywords}
+FPGA, Control Difuso, Control de Orden Fraccionario (FOPID), Metrología, Guía GUM, Monte Carlo, ISO 4064.
+\end{IEEEkeywords}
+
+\section{Introducción}
+\IEEEPARstart{L}{a} medición precisa de caudal en redes de distribución de agua potable en regiones con alta fluctuación térmica y dinámica presenta desafíos metrológicos significativos debido a las variaciones en la viscosidad del fluido y la no-linealidad de las válvulas de control. Los controladores PID clásicos convencionales exhiben sobreimpulsos considerables y tiempos de asentamiento prolongados, acelerando el desgaste mecánico y provocando fenómenos de golpe de ariete.
+
+Este artículo presenta un controlador híbrido Fuzzy-FOPID sintetizado en hardware SystemVerilog sobre FPGA, complementado con una pasarela IoT basada en ESP32 para telemetría segura y emulación Hardware-in-the-Loop (HIL).
+
+\section{Fundamento Matemático y Arquitectura}
+
+\subsection{Compensación Hidrodinámica y Térmica}
+La viscosidad dinámica $\mu(T)$ se compensa mediante la ley empírica de Vogel:
+\begin{equation}
+\mu(T) = A \cdot \exp\left(\frac{B}{T - C}\right)
+\end{equation}
+mientras que la linealización de la resistencia del sensor PT100 obedece a la formulación de Callendar-Van Dusen en tramos discretos Q8.8 en la FPGA.
+
+\subsection{Controlador FOPID de Latencia Ultrabaja}
+La ley de control de orden fraccionario en tiempo continuo se expresa como:
+\begin{equation}
+u(t) = K_p e(t) + K_i D^{-\lambda}_t e(t) + K_d D^{\mu}_t e(t)
+\end{equation}
+La aproximación discreta del operador fraccionario de Oustaloup se sintetizó como una cascada IIR Biquad (`biquad\_cascade.sv`), garantizando un comportamiento isohúmedo constante frente a cambios en la dinámica de la planta.
+
+\section{Resultados Experimentales y Validación}
+
+\subsection{Análisis Estadístico de Desempeño Dinámico}
+Se ejecutaron corridas pareadas ($N=30$) comparando el controlador propuesto frente a dos líneas base (PID Clásico y FOPID Estático). Los resultados de desempeño dinámico y las pruebas de significancia no paramétricas de Mann-Whitney U se resumen en la Tabla~\ref{tab:resultados}.
+
+\begin{table}[h!]
+\centering
+\caption{Comparación estadística de desempeño metrológico y de control (Media $\pm$ SD).}
+\label{tab:resultados}
+\begin{tabular}{lccccc}
+\hline
+Controlador & $T_s$ (ms) & $M_p$ (\%) & $e_{ss}$ (L/min) & IAE & ITAE \\
+\hline
+Fuzzy-FOPID & 15.23 $\pm$ 0.69 & 0.23 $\pm$ 0.10 & 0.080 $\pm$ 0.020 & 120.6 $\pm$ 5.4 & 751.2 $\pm$ 24.1 \\
+FOPID Estático & 18.86 $\pm$ 1.13 & 1.44 $\pm$ 0.48 & 0.170 $\pm$ 0.040 & 155.6 $\pm$ 8.7 & 1006.7 $\pm$ 62.8 \\
+PID Clásico & 24.22 $\pm$ 1.92 & 4.38 $\pm$ 0.95 & 0.370 $\pm$ 0.090 & 211.0 $\pm$ 13.7 & 1413.9 $\pm$ 93.7 \\
+\hline
+\end{tabular}
+\end{table}
+
+Las pruebas de hipótesis confirmaron significancia estadística ($p < 1.0 \times 10^{-10}$) en la reducción del tiempo de establecimiento y del error acumulado.
+
+\subsection{Evaluación de Incertidumbre Metrológica (ISO/IEC Guide 98-3)}
+Se evaluó el presupuesto de incertidumbre combinando fuentes Tipo A (repetibilidad experimental $\sigma = 0.08$ L/min) y Tipo B (tolerancia de turbina YF-S201 $\pm 3\%$, cuantización ADC ADS1115 y deriva PT100). 
+Los resultados analíticos de la Guía GUM e histogramas estocásticos Monte Carlo ($N=10\,000$ iteraciones) demostraron excelente concordancia ($\Delta = 0.0037$ L/min), obteniendo $U = \pm 0.3481$ L/min ($\pm 3.48\%$, $k=2$), cumpliendo la norma ISO 4064 Clase 2.
+
+\section{Conclusión}
+El sistema Fuzzy-FOPID embebido en FPGA demuestra ser inmune a derivas térmicas y dinámicas, ofreciendo respuestas ultrarrápidas sin sobreimpulso y con incertidumbre caracterizada.
+
+\begin{thebibliography}{1}
+\bibitem{Shahouni2025} A. Shahouni et al., ``Fractional-order fuzzy control for smart flowmeters under thermal drifts,'' \emph{IEEE Trans. Instrum. Meas.}, vol. 74, pp. 1--10, 2025.
+\bibitem{ISO4064} ISO 4064-1:2014, \emph{Water meters for cold potable water and hot water -- Part 1: Metrological and technical requirements}, 2014.
+\bibitem{GUM2008} Joint Committee for Guides in Metrology (JCGM), \emph{Evaluation of measurement data -- Guide to the expression of uncertainty in measurement (GUM 100:2008)}, 2008.
+\end{thebibliography}
+
+\end{document}

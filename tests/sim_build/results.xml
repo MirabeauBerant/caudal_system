@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1786088023" />
+    <testcase name="test_i2c_adc" classname="test_i2c_adc" file="C:\Users\MirabeauProBook\Documents\Quartus\SystemVerilog\caudal_system_mirabeau_backup\tests\test_i2c_adc.py" lineno="12" time="70.61645984649658" sim_time_ns="657740.0" ratio_time="9314.259047108431" />
+  </testsuite>
+</testsuites>

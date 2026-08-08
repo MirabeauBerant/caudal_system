@@ -2,6 +2,7 @@
 #include <HTTPClient.h>
 #include <WiFiClientSecure.h>
 #include "math_derivatives.h"
+#include "hil_leak_emulator.h"
 
 // Pines de Hardware
 #define VALVE_PIN 13         // GPIO para controlar la electroválvula (Relé/Servo)
@@ -268,6 +269,9 @@ void setup() {
     pinMode(VALVE_PIN, OUTPUT);
     digitalWrite(VALVE_PIN, g_valve_open ? HIGH : LOW);
     
+    // Inicializar emulador de fugas HIL (Intercepción PWM FPGA -> Bomba)
+    init_hil_leak_emulator();
+    
     // Configuración robusta Wi-Fi para Hotspots móviles (2.4 GHz)
     WiFi.mode(WIFI_STA);
     WiFi.setSleep(false);
@@ -294,5 +298,7 @@ void setup() {
 }
 
 void loop() {
-    vTaskDelay(pdMS_TO_TICKS(1000));
+    // Actualización rápida de la salida PWM a la bomba (HIL)
+    update_hil_pump_output();
+    vTaskDelay(pdMS_TO_TICKS(10));
 }

@@ -1,0 +1,7 @@
+BEGIN 1:caudal_system_top:fast:top
+    w_adc_valid :  1:tb_caudal_system_top_cocotb:fast:top
+    w_temp_kalman :  1:tb_caudal_system_top_cocotb:fast:top
+    w_adc_raw :  1:tb_caudal_system_top_cocotb:fast:top
+    w_temp_linear :  1:tb_caudal_system_top_cocotb:fast:top
+    w_flow_cal :  1:tb_caudal_system_top_cocotb:fast:top
+END 
